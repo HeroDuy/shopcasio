@@ -1294,6 +1294,185 @@
         display: none;
       }
     }
+    /* ================= DỊCH VỤ THUÊ MÁY ================= */
+    .rental-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .rental-commit-badge {
+      background-color: var(--white);
+      border: 1px solid var(--gold);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .rental-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .rental-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+
+    .rental-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rental-pkg-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .rental-pkg-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .rental-pkg-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .rental-ship-note {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 18px;
+      min-height: 22px;
+    }
+
+    .rental-ship-note.no-ship {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .rental-bestseller {
+      background-color: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .rental-bs-badge {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .rental-bs-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .rental-notice-box {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .rental-notice-box ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .voucher-msg {
+      font-size: 0.82rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .voucher-msg.ok { color: var(--success); }
+    .voucher-msg.err { color: var(--danger); }
+
+    .price-breakdown {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .price-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .price-breakdown-row.final {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--success);
+    }
+
+    @media (max-width: 1024px) {
+      .rental-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .rental-grid { grid-template-columns: 1fr; }
+      .rental-bestseller { padding: 22px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -1312,6 +1491,7 @@
       <nav class="nav-menu" id="mainNav">
         <a href="#top" class="nav-link" onclick="closeMobileNav()">Trang chủ</a>
         <a href="#san-pham" class="nav-link" onclick="closeMobileNav()">Sản phẩm</a>
+        <a href="#thue-may" class="nav-link" onclick="closeMobileNav()">Thuê máy tính</a>
         <a href="#gioi-thieu" class="nav-link" onclick="closeMobileNav()">Giới thiệu</a>
         <a href="#chinh-sach" class="nav-link" onclick="closeMobileNav()">Chính sách</a>
         <a href="#lien-he" class="nav-link" onclick="closeMobileNav()">Liên hệ</a>
@@ -1338,6 +1518,7 @@
         </p>
         <div class="hero-cta-group">
           <a href="#san-pham" class="btn-primary">Khám phá sản phẩm</a>
+          <a href="#thue-may" class="btn-outline-light">Bảng giá thuê máy</a>
           <a href="#lien-he" class="btn-outline-light">Liên hệ tư vấn</a>
         </div>
       </div>
@@ -1411,7 +1592,95 @@
       </div>
     </div>
   </section>
+<!-- ================= DỊCH VỤ CHO THUÊ MÁY TÍNH ================= -->
+  <section class="section-block" id="thue-may">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div class="section-eyebrow">Dịch Vụ Linh Hoạt</div>
+        <h2 class="section-title">Bảng Giá Dịch Vụ Cho Thuê Máy</h2>
+        <p class="section-desc">Phù hợp cho học sinh, sinh viên cần máy thi gấp hoặc sử dụng ngắn hạn. Đặt giữ máy nhanh, không cần thanh toán trước trên website.</p>
+      </div>
 
+      <div class="rental-badges">
+        <span class="rental-commit-badge">✓ Máy ngon chuẩn 100%</span>
+        <span class="rental-commit-badge">✓ Bảo hành 1 đổi 1 suốt thời gian thuê</span>
+        <span class="rental-commit-badge">✓ Không thanh toán online – Xác nhận trực tiếp qua Zalo</span>
+      </div>
+
+      <!-- Gói chữa cháy ngắn ngày -->
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.6px;">
+        Gói chữa cháy ngắn ngày
+      </div>
+      <div class="rental-grid">
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê chớp nhoáng</div>
+            <div class="rental-pkg-sub">Thời hạn: 1 ngày</div>
+            <div class="rental-pkg-price">69.000đ</div>
+            <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
+          </div>
+          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_1D')">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo ngày</div>
+            <div class="rental-pkg-sub">Từ 3 ngày trở lên</div>
+            <div class="rental-pkg-price">89.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ 3 ngày</span></div>
+            <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
+          </div>
+          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_3D')">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo tuần</div>
+            <div class="rental-pkg-sub">Thời hạn: 7 ngày</div>
+            <div class="rental-pkg-price">129.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tuần</span></div>
+            <div class="rental-ship-note">✓ Miễn phí ship chiều về</div>
+          </div>
+          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_7D')">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo tháng</div>
+            <div class="rental-pkg-sub">Thời hạn: 1 tháng</div>
+            <div class="rental-pkg-price">179.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tháng</span></div>
+            <div class="rental-ship-note">✓ Miễn phí ship 2 chiều đi &amp; về</div>
+          </div>
+          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_30D')">Chọn thuê gói này</button>
+        </div>
+      </div>
+
+      <!-- Gói siêu tiết kiệm Best Seller -->
+      <div class="rental-bestseller">
+        <div>
+          <span class="rental-bs-badge">Đặc biệt – Gói siêu tiết kiệm (Best Seller)</span>
+          <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--white);">Combo 12 Tháng</h3>
+          <div class="rental-bs-price">Chỉ 249.000đ</div>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.88);">
+            Miễn phí ship 2 chiều • Tính ra chỉ tốn <strong>700đ / ngày</strong>
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" style="padding: 15px 30px; font-size: 1rem;" onclick="openRentalModal('RENT_12M')">
+            Đăng ký thuê Combo 12 tháng
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưu ý điều kiện thuê -->
+      <div class="rental-notice-box">
+        <strong style="color: var(--navy);">Lưu ý khi đặt thuê máy tại Casio Hero Duy:</strong>
+        <ul>
+          <li><strong>Không cần thanh toán trên web:</strong> Bạn chỉ cần gửi thông tin đăng ký và ngày cần giao, shop sẽ liên hệ qua Zalo để xác nhận đơn và giao máy.</li>
+          <li><strong>Chính sách giao nhận:</strong> Gói 1 ngày và 3 ngày chưa kèm phí ship; gói 1 tuần miễn phí ship chiều về; gói theo tháng và Combo 12 tháng miễn phí ship 2 chiều.</li>
+          <li><strong>Ưu đãi khách quen:</strong> Nếu bạn có mã Voucher từ shop, hãy nhập trực tiếp vào ô Voucher trong biểu mẫu đăng ký để được tự động trừ tiền theo đúng gói áp dụng.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <!-- ================= CHÍNH SÁCH CỬA HÀNG ================= -->
   <section class="section-block" id="chinh-sach">
     <div class="container">
@@ -1594,9 +1863,20 @@
             <input type="tel" class="form-control" id="customerPhone" placeholder="Ví dụ: 0901234567" required />
           </div>
 
+         <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="customerCity">Tỉnh / Thành phố *</label>
+              <input type="text" class="form-control" id="customerCity" placeholder="VD: TP. Hồ Chí Minh" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customerWard">Phường / Xã *</label>
+              <input type="text" class="form-control" id="customerWard" placeholder="VD: P. Tân Thới Hiệp" required />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label class="form-label" for="customerAddress">Địa chỉ nhận hàng chi tiết *</label>
-            <textarea class="form-control" id="customerAddress" rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố" required></textarea>
+            <label class="form-label" for="customerStreet">Địa chỉ nhà chi tiết *</label>
+            <input type="text" class="form-control" id="customerStreet" placeholder="Số nhà, tên đường, tòa nhà / trường học..." required />
           </div>
 
           <label class="checkbox-group">
@@ -1611,7 +1891,118 @@
       </div>
     </div>
   </div>
+<!-- ================= MODAL BIỂU MẪU ĐẶT THUÊ MÁY ================= -->
+  <div class="modal-backdrop" id="rentalModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">ĐĂNG KÝ THUÊ MÁY TÍNH</div>
+        <button class="modal-close" onclick="closeRentalModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="rentalForm" onsubmit="submitRentalForm(event)">
+          <div class="form-group">
+            <label class="form-label" for="rentalPackageSelect">Gói thuê đã chọn *</label>
+            <select class="form-control" id="rentalPackageSelect" required onchange="recalculateRentalPrice()">
+              <option value="RENT_1D">Thuê chớp nhoáng 1 ngày — 69.000đ (Chưa gồm phí ship)</option>
+              <option value="RENT_3D">Theo ngày (từ 3 ngày) — 89.000đ / 3 ngày (Chưa gồm phí ship)</option>
+              <option value="RENT_7D">Theo tuần (7 ngày) — 129.000đ (Miễn phí ship chiều về)</option>
+              <option value="RENT_30D">Theo tháng — 179.000đ (Miễn phí ship 2 chiều)</option>
+              <option value="RENT_12M">Combo 12 tháng — 249.000đ (Miễn phí ship 2 chiều)</option>
+            </select>
+          </div>
 
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalModel">Dòng máy muốn thuê *</label>
+              <select class="form-control" id="rentalModel" required>
+                <option value="CASIO FX-580VN X">CASIO FX-580VN X</option>
+                <option value="CASIO FX-880BTG">CASIO FX-880BTG</option>
+                <option value="CASIO FX-570VN PLUS">CASIO FX-570VN PLUS</option>
+                <option value="FLEXIO FX-799VN">FLEXIO FX-799VN</option>
+                <option value="VINACAL 680EX PLUS III">VINACAL 680EX PLUS III</option>
+                <option value="Tư vấn thêm qua Zalo">Dòng khác / Tư vấn thêm</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalQuantity">Số lượng máy *</label>
+              <input type="number" class="form-control" id="rentalQuantity" value="1" min="1" max="30" required oninput="recalculateRentalPrice()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalDeliveryDate">Ngày cần giao máy *</label>
+            <input type="date" class="form-control" id="rentalDeliveryDate" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalName">Họ và tên người nhận *</label>
+              <input type="text" class="form-control" id="rentalName" placeholder="Nhập đầy đủ họ và tên" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalPhone">SĐT liên hệ / Zalo *</label>
+              <input type="tel" class="form-control" id="rentalPhone" placeholder="Ví dụ: 0901234567" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalCity">Tỉnh / Thành phố *</label>
+              <input type="text" class="form-control" id="rentalCity" placeholder="VD: TP. Hồ Chí Minh" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalWard">Phường / Xã *</label>
+              <input type="text" class="form-control" id="rentalWard" placeholder="VD: P. Tân Thới Hiệp, Q.12" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalStreet">Địa chỉ nhà chi tiết *</label>
+            <input type="text" class="form-control" id="rentalStreet" placeholder="Số nhà, tên đường, điểm hẹn nhận máy..." required />
+          </div>
+
+          <!-- Mã Voucher khách quen -->
+          <div class="form-group">
+            <label class="form-label" for="rentalVoucherInput">Mã Voucher ưu đãi (nếu có)</label>
+            <div class="voucher-row">
+              <input type="text" class="form-control" id="rentalVoucherInput" placeholder="Nhập mật mã ưu đãi dành cho khách quen..." style="text-transform: uppercase;" />
+              <button type="button" class="btn-reset-filter" style="white-space: nowrap; background: var(--navy); color: var(--gold); border: none;" onclick="applyRentalVoucher()">Áp dụng</button>
+            </div>
+            <div id="rentalVoucherMsg" class="voucher-msg"></div>
+          </div>
+
+          <!-- Bảng tính tiền tự động -->
+          <div class="price-breakdown">
+            <div class="price-breakdown-row">
+              <span>Giá gói thuê dự kiến:</span>
+              <span id="rentalSubtotalDisplay">69.000đ</span>
+            </div>
+            <div class="price-breakdown-row" id="rentalDiscountRow" style="display: none; color: var(--danger);">
+              <span id="rentalDiscountLabel">Giảm giá Voucher:</span>
+              <span id="rentalDiscountDisplay">-0đ</span>
+            </div>
+            <div class="price-breakdown-row">
+              <span>Lưu ý giao nhận:</span>
+              <span id="rentalShipNoteDisplay" style="font-weight: 600; color: var(--navy);">Chưa gồm phí ship</span>
+            </div>
+            <div class="price-breakdown-row final">
+              <span>Tổng tiền thuê dự kiến:</span>
+              <span id="rentalFinalTotalDisplay">69.000đ</span>
+            </div>
+          </div>
+
+          <label class="checkbox-group">
+            <input type="checkbox" id="rentalConfirmCheck" required />
+            <span>Tôi xác nhận thông tin trên là chính xác, đồng ý gửi yêu cầu thuê (chưa cần thanh toán ngay) để Casio Hero Duy liên hệ xác nhận qua Zalo.</span>
+          </label>
+
+          <button type="submit" class="btn-primary" id="submitRentalBtn" style="width: 100%; background-color: var(--navy); color: var(--gold);">
+            GỬI YÊU CẦU THUÊ MÁY
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
   <!-- ================= MODAL TIẾP NHẬN THÀNH CÔNG ================= -->
   <div class="modal-backdrop" id="successModal">
     <div class="modal-dialog">
@@ -2248,7 +2639,15 @@
 
       const customerName = document.getElementById('customerName').value.trim();
       const customerPhone = document.getElementById('customerPhone').value.trim().replace(/\s+/g, '');
-      const customerAddress = document.getElementById('customerAddress').value.trim();
+  const customerCity = document.getElementById('customerCity').value.trim();
+      const customerWard = document.getElementById('customerWard').value.trim();
+      const customerStreet = document.getElementById('customerStreet').value.trim();
+
+      if (!customerCity || !customerWard || !customerStreet) {
+        showToast('Vui lòng nhập đầy đủ cả 3 thông tin: Thành phố, Phường/Xã và Địa chỉ nhà chi tiết.');
+        return;
+      }
+      const customerAddress = `${customerStreet}, ${customerWard}, ${customerCity}`;
       const quantity = parseInt(document.getElementById('orderQuantity').value, 10);
       const confirmed = document.getElementById('orderConfirmCheck').checked;
 
@@ -2395,6 +2794,260 @@
 
     function escapeJs(str) {
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+    /* ================= LOGIC DỊCH VỤ THUÊ MÁY & VOUCHER ================= */
+    const RENTAL_PACKAGES = {
+      RENT_1D:  { id: 'RENT_1D',  name: 'Thuê chớp nhoáng 1 ngày',       price: 69000,  shipNote: 'Chưa gồm phí ship' },
+      RENT_3D:  { id: 'RENT_3D',  name: 'Theo ngày (từ 3 ngày trở lên)', price: 89000,  shipNote: 'Chưa gồm phí ship' },
+      RENT_7D:  { id: 'RENT_7D',  name: 'Theo tuần (7 ngày)',            price: 129000, shipNote: 'Miễn phí ship chiều về' },
+      RENT_30D: { id: 'RENT_30D', name: 'Theo tháng',                    price: 179000, shipNote: 'Miễn phí ship 2 chiều đi & về' },
+      RENT_12M: { id: 'RENT_12M', name: 'Combo 12 tháng (Siêu tiết kiệm)', price: 249000, shipNote: 'Miễn phí ship 2 chiều (~700đ/ngày)' }
+    };
+
+    /**
+     * CẤU HÌNH MẬT MÃ VOUCHER CHO KHÁCH QUEN
+     * Bạn tự sửa tên mã, % giảm (discountPercent) và các gói được phép áp dụng (allowedPackages)
+     */
+    const RENTAL_VOUCHERS = {
+      'NGAN50': {
+        discountPercent: 50,
+        allowedPackages: ['RENT_1D', 'RENT_3D', 'RENT_7D']
+      },
+      'THANG50': {
+        discountPercent: 50,
+        allowedPackages: ['RENT_30D', 'RENT_12M']
+      },
+      'VIPHERODUY50': {
+        discountPercent: 50,
+        allowedPackages: ['RENT_1D', 'RENT_3D', 'RENT_7D', 'RENT_30D', 'RENT_12M']
+      }
+    };
+
+    let activeRentalVoucherCode = '';
+
+    function openRentalModal(packageId) {
+      const selectEl = document.getElementById('rentalPackageSelect');
+      if (packageId && RENTAL_PACKAGES[packageId]) {
+        selectEl.value = packageId;
+      }
+
+      // Chặn chọn ngày trong quá khứ
+      const dateInput = document.getElementById('rentalDeliveryDate');
+      const todayStr = new Date().toISOString().split('T')[0];
+      dateInput.min = todayStr;
+      if (!dateInput.value) dateInput.value = todayStr;
+
+      document.getElementById('rentalQuantity').value = 1;
+      document.getElementById('rentalConfirmCheck').checked = false;
+      activeRentalVoucherCode = '';
+      document.getElementById('rentalVoucherInput').value = '';
+      document.getElementById('rentalVoucherMsg').textContent = '';
+
+      recalculateRentalPrice();
+      document.getElementById('rentalModal').classList.add('open');
+    }
+
+    function closeRentalModal() {
+      document.getElementById('rentalModal').classList.remove('open');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeRentalModal();
+    });
+
+    function applyRentalVoucher() {
+      const inputEl = document.getElementById('rentalVoucherInput');
+      const msgEl = document.getElementById('rentalVoucherMsg');
+      const code = inputEl.value.trim().toUpperCase();
+
+      if (!code) {
+        activeRentalVoucherCode = '';
+        msgEl.textContent = '';
+        msgEl.className = 'voucher-msg';
+        recalculateRentalPrice();
+        return;
+      }
+
+      const voucher = RENTAL_VOUCHERS[code];
+      if (!voucher) {
+        activeRentalVoucherCode = '';
+        msgEl.textContent = '✕ Mã voucher không đúng hoặc không còn hiệu lực.';
+        msgEl.className = 'voucher-msg err';
+        recalculateRentalPrice();
+        return;
+      }
+
+      const currentPkgId = document.getElementById('rentalPackageSelect').value;
+      if (!voucher.allowedPackages.includes(currentPkgId)) {
+        activeRentalVoucherCode = '';
+        const allowedNames = voucher.allowedPackages
+          .map(id => RENTAL_PACKAGES[id] ? RENTAL_PACKAGES[id].name : id)
+          .join(', ');
+        msgEl.textContent = `✕ Mã "${code}" không áp dụng cho gói này. Chỉ áp dụng cho: ${allowedNames}.`;
+        msgEl.className = 'voucher-msg err';
+        recalculateRentalPrice();
+        return;
+      }
+
+      activeRentalVoucherCode = code;
+      msgEl.textContent = `✓ Đã áp dụng mã "${code}" — Giảm ${voucher.discountPercent}% tiền thuê!`;
+      msgEl.className = 'voucher-msg ok';
+      recalculateRentalPrice();
+    }
+
+    function recalculateRentalPrice() {
+      const pkgId = document.getElementById('rentalPackageSelect').value;
+      const pkg = RENTAL_PACKAGES[pkgId] || RENTAL_PACKAGES.RENT_1D;
+      const qty = Math.max(1, parseInt(document.getElementById('rentalQuantity').value || '1', 10));
+      const subtotal = pkg.price * qty;
+
+      let discountAmount = 0;
+      let discountPercent = 0;
+
+      // Nếu khách đổi gói sau khi đã nhập voucher thì tự kiểm tra lại xem gói mới có được giảm không
+      if (activeRentalVoucherCode && RENTAL_VOUCHERS[activeRentalVoucherCode]) {
+        const v = RENTAL_VOUCHERS[activeRentalVoucherCode];
+        if (v.allowedPackages.includes(pkgId)) {
+          discountPercent = v.discountPercent;
+          discountAmount = Math.round(subtotal * (discountPercent / 100));
+        } else {
+          const allowedNames = v.allowedPackages.map(id => RENTAL_PACKAGES[id].name).join(', ');
+          const msgEl = document.getElementById('rentalVoucherMsg');
+          msgEl.textContent = `✕ Mã "${activeRentalVoucherCode}" chỉ áp dụng cho: ${allowedNames}.`;
+          msgEl.className = 'voucher-msg err';
+          activeRentalVoucherCode = '';
+        }
+      }
+
+      const finalTotal = Math.max(0, subtotal - discountAmount);
+
+      document.getElementById('rentalSubtotalDisplay').textContent = subtotal.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('rentalShipNoteDisplay').textContent = pkg.shipNote;
+
+      const discountRow = document.getElementById('rentalDiscountRow');
+      if (discountAmount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('rentalDiscountLabel').textContent = `Voucher ${activeRentalVoucherCode} (-${discountPercent}%):`;
+        document.getElementById('rentalDiscountDisplay').textContent = '-' + discountAmount.toLocaleString('vi-VN') + 'đ';
+      } else {
+        discountRow.style.display = 'none';
+      }
+
+      document.getElementById('rentalFinalTotalDisplay').textContent = finalTotal.toLocaleString('vi-VN') + 'đ';
+      return { pkg, qty, subtotal, discountAmount, discountPercent, finalTotal };
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    async function submitRentalForm(e) {
+      e.preventDefault();
+
+      const customerName = document.getElementById('rentalName').value.trim();
+      const customerPhone = document.getElementById('rentalPhone').value.trim().replace(/\s+/g, '');
+      const city = document.getElementById('rentalCity').value.trim();
+      const ward = document.getElementById('rentalWard').value.trim();
+      const street = document.getElementById('rentalStreet').value.trim();
+      const deliveryDateRaw = document.getElementById('rentalDeliveryDate').value;
+      const modelName = document.getElementById('rentalModel').value;
+      const confirmed = document.getElementById('rentalConfirmCheck').checked;
+
+      if (!/^0\d{9,10}$/.test(customerPhone)) {
+        showToast('Vui lòng nhập số điện thoại hợp lệ (10-11 chữ số bắt đầu bằng số 0).');
+        return;
+      }
+
+      if (!city || !ward || !street) {
+        showToast('Vui lòng điền đầy đủ cả 3 ô: Tỉnh/Thành phố, Phường/Xã và Địa chỉ nhà chi tiết.');
+        return;
+      }
+
+      if (!deliveryDateRaw) {
+        showToast('Vui lòng chọn ngày cần giao máy.');
+        return;
+      }
+
+      if (!confirmed) {
+        showToast('Vui lòng tích chọn xác nhận thông tin đăng ký thuê.');
+        return;
+      }
+
+      const calc = recalculateRentalPrice();
+      const fullAddress = `${street}, ${ward}, ${city}`;
+      const deliveryDateVN = formatDateVN(deliveryDateRaw);
+      const voucherText = activeRentalVoucherCode
+        ? `${activeRentalVoucherCode} (Giảm ${calc.discountPercent}%: -${calc.discountAmount.toLocaleString('vi-VN')}đ)`
+        : 'Không có';
+
+      const btn = document.getElementById('submitRentalBtn');
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'ĐANG GỬI YÊU CẦU THUÊ...';
+
+      try {
+        const payload = {
+          action: 'submitRentalOrder',
+          rental: {
+            customer_name: customerName,
+            phone: customerPhone,
+            address: fullAddress,
+            model_name: modelName,
+            package_id: calc.pkg.id,
+            package_name: calc.pkg.name,
+            ship_note: calc.pkg.shipNote,
+            delivery_date: deliveryDateVN,
+            voucher_code: voucherText,
+            quantity: calc.qty,
+            subtotal: calc.subtotal,
+            discount_amount: calc.discountAmount,
+            total_amount: calc.finalTotal
+          }
+        };
+
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (result && result.success && result.order) {
+          const ord = result.order;
+          const totalFormatted = Number(ord.total_amount || 0).toLocaleString('vi-VN') + 'đ';
+
+          window.latestOrderZaloText =
+            `Chào Casio Hero Duy, mình vừa đăng ký THUÊ MÁY trên website:\n` +
+            `- Mã đơn thuê: ${ord.order_id}\n` +
+            `- Dòng máy: ${modelName}\n` +
+            `- Gói thuê: ${calc.pkg.name} (${calc.pkg.shipNote})\n` +
+            `- Số lượng: ${calc.qty}\n` +
+            `- Ngày cần giao: ${deliveryDateVN}\n` +
+            `- Mã Voucher: ${voucherText}\n` +
+            `- Tổng tiền thuê dự kiến: ${totalFormatted}\n` +
+            `- Người nhận: ${customerName} (${customerPhone})\n` +
+            `- Địa chỉ: ${fullAddress}\n` +
+            `Shop xác nhận đơn thuê giúp mình nhé!`;
+
+          const previewEl = document.getElementById('zaloOrderPreviewText');
+          if (previewEl) previewEl.textContent = window.latestOrderZaloText;
+
+          closeRentalModal();
+          document.getElementById('rentalForm').reset();
+          document.getElementById('successOrderId').textContent = ord.order_id;
+          document.getElementById('successModal').classList.add('open');
+          copyOrderToClipboard(false);
+        } else {
+          showToast((result && result.message) || 'Không thể gửi yêu cầu thuê. Vui lòng thử lại hoặc nhắn Zalo.');
+        }
+      } catch (err) {
+        showToast('Lỗi kết nối máy chủ. Vui lòng kiểm tra mạng hoặc liên hệ Zalo cửa hàng.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
     }
   </script>
 </body>
