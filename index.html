@@ -2850,7 +2850,7 @@ const RENTAL_VOUCHERS = {
       if (e.key === 'Escape') closeRentalModal();
     });
 
-    function applyRentalVoucher() {
+function applyRentalVoucher() {
       const inputEl = document.getElementById('rentalVoucherInput');
       const msgEl = document.getElementById('rentalVoucherMsg');
       const code = inputEl.value.trim().toUpperCase();
@@ -2873,9 +2873,11 @@ const RENTAL_VOUCHERS = {
       }
 
       const currentPkgId = document.getElementById('rentalPackageSelect').value;
-      if (!voucher.allowedPackages.includes(currentPkgId)) {
+      const discountPct = voucher.packageDiscounts ? voucher.packageDiscounts[currentPkgId] : 0;
+
+      if (!discountPct) {
         activeRentalVoucherCode = '';
-        const allowedNames = voucher.allowedPackages
+        const allowedNames = Object.keys(voucher.packageDiscounts || {})
           .map(id => RENTAL_PACKAGES[id] ? RENTAL_PACKAGES[id].name : id)
           .join(', ');
         msgEl.textContent = `✕ Mã "${code}" không áp dụng cho gói này. Chỉ áp dụng cho: ${allowedNames}.`;
@@ -2885,7 +2887,7 @@ const RENTAL_VOUCHERS = {
       }
 
       activeRentalVoucherCode = code;
-      msgEl.textContent = `✓ Đã áp dụng mã "${code}" — Giảm ${voucher.discountPercent}% tiền thuê!`;
+      msgEl.textContent = `✓ Đã áp dụng mã "${code}" — Giảm ${discountPct}% tiền thuê!`;
       msgEl.className = 'voucher-msg ok';
       recalculateRentalPrice();
     }
@@ -2899,15 +2901,20 @@ const RENTAL_VOUCHERS = {
       let discountAmount = 0;
       let discountPercent = 0;
 
-      // Nếu khách đổi gói sau khi đã nhập voucher thì tự kiểm tra lại xem gói mới có được giảm không
       if (activeRentalVoucherCode && RENTAL_VOUCHERS[activeRentalVoucherCode]) {
         const v = RENTAL_VOUCHERS[activeRentalVoucherCode];
-        if (v.allowedPackages.includes(pkgId)) {
-          discountPercent = v.discountPercent;
+        const pct = v.packageDiscounts ? v.packageDiscounts[pkgId] : 0;
+        const msgEl = document.getElementById('rentalVoucherMsg');
+
+        if (pct) {
+          discountPercent = pct;
           discountAmount = Math.round(subtotal * (discountPercent / 100));
+          msgEl.textContent = `✓ Đã áp dụng mã "${activeRentalVoucherCode}" — Giảm ${discountPercent}% tiền thuê!`;
+          msgEl.className = 'voucher-msg ok';
         } else {
-          const allowedNames = v.allowedPackages.map(id => RENTAL_PACKAGES[id].name).join(', ');
-          const msgEl = document.getElementById('rentalVoucherMsg');
+          const allowedNames = Object.keys(v.packageDiscounts || {})
+            .map(id => RENTAL_PACKAGES[id] ? RENTAL_PACKAGES[id].name : id)
+            .join(', ');
           msgEl.textContent = `✕ Mã "${activeRentalVoucherCode}" chỉ áp dụng cho: ${allowedNames}.`;
           msgEl.className = 'voucher-msg err';
           activeRentalVoucherCode = '';
