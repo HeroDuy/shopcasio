@@ -2808,18 +2808,13 @@
      * CẤU HÌNH MẬT MÃ VOUCHER CHO KHÁCH QUEN
      * Bạn tự sửa tên mã, % giảm (discountPercent) và các gói được phép áp dụng (allowedPackages)
      */
-    const RENTAL_VOUCHERS = {
-      'NGAN50': {
-        discountPercent: 50,
-        allowedPackages: ['RENT_1D', 'RENT_3D', 'RENT_7D']
-      },
-      'THANG50': {
-        discountPercent: 50,
-        allowedPackages: ['RENT_30D', 'RENT_12M']
-      },
-      'VIPHERODUY50': {
-        discountPercent: 50,
-        allowedPackages: ['RENT_1D', 'RENT_3D', 'RENT_7D', 'RENT_30D', 'RENT_12M']
+const RENTAL_VOUCHERS = {
+      'KHACHHANGTHANTHIET': {
+        packageDiscounts: {
+          RENT_1D: 50,
+          RENT_3D: 50,
+          RENT_7D: 20
+        }
       }
     };
 
