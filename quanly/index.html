@@ -575,6 +575,14 @@
         <div class="panel-card">
           <div class="panel-header">
             <div class="panel-title">Danh sách Yêu cầu Đặt hàng từ Khách hàng</div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="filterOrderType" style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">Loại đơn:</label>
+              <select id="filterOrderType" class="form-control" style="width: auto; padding: 7px 12px;" onchange="renderOrdersAdmin()">
+                <option value="ALL">Tất cả đơn (Mua + Thuê)</option>
+                <option value="BUY">Chỉ đơn Mua máy</option>
+                <option value="RENT">Chỉ đơn Thuê máy</option>
+              </select>
+            </div>
           </div>
           <div class="table-responsive">
             <table>
@@ -1065,22 +1073,37 @@
       showToast(res.message);
     }
 
-    /* ================= QUẢN LÝ ĐƠN HÀNG ================= */
+   /* ================= QUẢN LÝ ĐƠN HÀNG ================= */
     function renderOrdersAdmin() {
       const tbody = document.getElementById('adminOrdersTable');
-      if (adminState.orders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 24px;">Chưa có yêu cầu đặt hàng nào.</td></tr>`;
+      const filterEl = document.getElementById('filterOrderType');
+      const filterType = filterEl ? filterEl.value : 'ALL';
+
+      const filteredOrders = adminState.orders.filter(o => {
+        const isRental = String(o.order_id || '').startsWith('THUE-') || String(o.product_name || '').includes('[THUÊ]');
+        if (filterType === 'RENT') return isRental;
+        if (filterType === 'BUY') return !isRental;
+        return true;
+      });
+
+      if (filteredOrders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 24px;">Chưa có yêu cầu nào phù hợp bộ lọc.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = adminState.orders.map(o => {
+      tbody.innerHTML = filteredOrders.map(o => {
+        const isRental = String(o.order_id || '').startsWith('THUE-') || String(o.product_name || '').includes('[THUÊ]');
+        const typeBadge = isRental
+          ? `<div style="margin-top:4px;"><span class="badge badge-yellow">THUÊ MÁY</span></div>`
+          : `<div style="margin-top:4px;"><span class="badge badge-green">MUA MÁY</span></div>`;
+
         const optionsHtml = ORDER_STATUSES.map(st =>
           `<option value="${st}" ${String(o.order_status || '').trim() === st ? 'selected' : ''}>${st}</option>`
         ).join('');
 
         return `
           <tr>
-            <td><strong>${escapeHtml(o.order_id)}</strong></td>
+            <td><strong>${escapeHtml(o.order_id)}</strong>${typeBadge}</td>
             <td>${escapeHtml(o.created_at)}</td>
             <td><strong>${escapeHtml(o.customer_name)}</strong></td>
             <td><a href="tel:${escapeAttr(o.phone)}" style="color:var(--navy);font-weight:700;">${escapeHtml(o.phone)}</a></td>
@@ -1103,7 +1126,6 @@
       if (res.success) applyAdminData(res.data);
       showToast(res.message);
     }
-
     /* ================= CẤU HÌNH SETTINGS & KIỂM TRA ẢNH ================= */
     const SETTING_KEYS = [
       'brand_name', 'brand_tagline', 'logo_url', 'hero_banner_url',
