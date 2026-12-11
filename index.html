@@ -6,12 +6,15 @@
   <title>CASIO HERO DUY | Official Online Store</title>
   <meta name="description" content="Casio Hero Duy - Chuyên cung cấp máy tính học tập, máy tính khoa học và các phụ kiện dành cho học sinh, sinh viên. Chính hãng – Giá rẻ – Uy tín." />
 
-  <!-- Google Fonts: Be Vietnam Pro, Montserrat, Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
+  <!-- Cloudflare Turnstile (chống bot miễn phí) -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
   <style>
+
     :root {
       --navy: #14243A;
       --navy-light: #1E3452;
@@ -1473,6 +1476,23 @@
       .rental-grid { grid-template-columns: 1fr; }
       .rental-bestseller { padding: 22px 18px; }
     }
+  
+
+    .turnstile-wrap {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      min-height: 65px;
+    }
+    .privacy-link {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .privacy-link:hover {
+      color: var(--gold-hover);
+    }
+
   </style>
 </head>
 <body>
@@ -1489,19 +1509,19 @@
       </a>
 
       <nav class="nav-menu" id="mainNav">
-        <a href="#top" class="nav-link" onclick="closeMobileNav()">Trang chủ</a>
-        <a href="#san-pham" class="nav-link" onclick="closeMobileNav()">Sản phẩm</a>
-        <a href="#thue-may" class="nav-link" onclick="closeMobileNav()">Thuê máy tính</a>
-        <a href="#gioi-thieu" class="nav-link" onclick="closeMobileNav()">Giới thiệu</a>
-        <a href="#chinh-sach" class="nav-link" onclick="closeMobileNav()">Chính sách</a>
-        <a href="#lien-he" class="nav-link" onclick="closeMobileNav()">Liên hệ</a>
+        <a href="#top" class="nav-link" data-close-nav="1">Trang chủ</a>
+        <a href="#san-pham" class="nav-link" data-close-nav="1">Sản phẩm</a>
+        <a href="#thue-may" class="nav-link" data-close-nav="1">Thuê máy tính</a>
+        <a href="#gioi-thieu" class="nav-link" data-close-nav="1">Giới thiệu</a>
+        <a href="#chinh-sach" class="nav-link" data-close-nav="1">Chính sách</a>
+        <a href="#lien-he" class="nav-link" data-close-nav="1">Liên hệ</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://zalo.me/0587231800" target="_blank" rel="noopener" class="btn-zalo-header" id="headerZaloBtn">
+        <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-zalo-header" id="headerZaloBtn">
           Zalo <span>Tư Vấn</span>
         </a>
-        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Mở menu" onclick="toggleMobileNav()">☰</button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Mở menu">☰</button>
       </div>
     </div>
   </header>
@@ -1528,7 +1548,7 @@
           <div class="hero-placeholder-title">CASIO HERO DUY</div>
           <p class="hero-placeholder-sub">Khung hiển thị hình ảnh sản phẩm thực tế hoặc Banner thương hiệu (Cập nhật URL trực tiếp trong trang Quản trị)</p>
         </div>
-        <img id="heroBannerImg" src="" alt="Banner Casio Hero Duy" style="display: none;" onclick="openImageLightbox(this.src, 'CASIO HERO DUY')" />
+        <img id="heroBannerImg" src="" alt="Banner Casio Hero Duy" style="display: none;" data-lightbox-caption="CASIO HERO DUY" />
       </div>
     </div>
   </section>
@@ -1558,7 +1578,7 @@
             <p class="highlight-text">Hỗ trợ gửi hình ảnh và video kiểm tra máy trực tiếp qua Zalo trước khi đóng gói giao hàng.</p>
           </div>
           <div class="highlight-item">
-            <div class="highlight-title"><span class="highlight-dot"></span>Đồng hành & Bảo hành</div>
+            <div class="highlight-title"><span class="highlight-dot"></span>Đồng hành &amp; Bảo hành</div>
             <p class="highlight-text">Cho phép kiểm tra máy khi nhận hàng và áp dụng chế độ bảo hành minh bạch theo từng phân khúc.</p>
           </div>
         </div>
@@ -1575,16 +1595,13 @@
         <p class="section-desc">Chọn một trong 6 danh mục bên dưới để lọc nhanh dòng máy và xem chi tiết hình ảnh, mức giá của từng phân khúc.</p>
       </div>
 
-      <!-- 6 Danh mục độc lập -->
       <div class="categories-grid" id="categoriesGrid"></div>
 
-      <!-- Thanh trạng thái lọc -->
       <div class="filter-bar" id="filterBarSection">
         <div class="filter-status-text" id="filterStatusText">Đang hiển thị: Tất cả 6 danh mục sản phẩm</div>
-        <button class="btn-reset-filter" onclick="selectCategory('ALL')">Xem tất cả (6 danh mục)</button>
+        <button type="button" class="btn-reset-filter" id="resetFilterBtn">Xem tất cả (6 danh mục)</button>
       </div>
 
-      <!-- Danh sách sản phẩm & phân khúc giá -->
       <div class="products-list" id="productsContainer">
         <div style="text-align: center; padding: 48px; color: var(--text-secondary);">
           Đang tải dữ liệu sản phẩm từ hệ thống Casio Hero Duy...
@@ -1592,7 +1609,8 @@
       </div>
     </div>
   </section>
-<!-- ================= DỊCH VỤ CHO THUÊ MÁY TÍNH ================= -->
+
+  <!-- ================= DỊCH VỤ CHO THUÊ MÁY TÍNH ================= -->
   <section class="section-block" id="thue-may">
     <div class="container">
       <div class="section-header" style="margin-bottom: 24px;">
@@ -1607,7 +1625,6 @@
         <span class="rental-commit-badge">✓ Không thanh toán online – Xác nhận trực tiếp qua Zalo</span>
       </div>
 
-      <!-- Gói chữa cháy ngắn ngày -->
       <div style="font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.6px;">
         Gói chữa cháy ngắn ngày
       </div>
@@ -1619,7 +1636,7 @@
             <div class="rental-pkg-price">69.000đ</div>
             <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
           </div>
-          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_1D')">Chọn thuê gói này</button>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_1D">Chọn thuê gói này</button>
         </div>
 
         <div class="rental-card">
@@ -1629,7 +1646,7 @@
             <div class="rental-pkg-price">89.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ 3 ngày</span></div>
             <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
           </div>
-          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_3D')">Chọn thuê gói này</button>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_3D">Chọn thuê gói này</button>
         </div>
 
         <div class="rental-card">
@@ -1639,7 +1656,7 @@
             <div class="rental-pkg-price">129.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tuần</span></div>
             <div class="rental-ship-note">✓ Miễn phí ship chiều về</div>
           </div>
-          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_7D')">Chọn thuê gói này</button>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_7D">Chọn thuê gói này</button>
         </div>
 
         <div class="rental-card">
@@ -1649,11 +1666,10 @@
             <div class="rental-pkg-price">179.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tháng</span></div>
             <div class="rental-ship-note">✓ Miễn phí ship 2 chiều đi &amp; về</div>
           </div>
-          <button type="button" class="btn-tier-order" onclick="openRentalModal('RENT_30D')">Chọn thuê gói này</button>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_30D">Chọn thuê gói này</button>
         </div>
       </div>
 
-      <!-- Gói siêu tiết kiệm Best Seller -->
       <div class="rental-bestseller">
         <div>
           <span class="rental-bs-badge">Đặc biệt – Gói siêu tiết kiệm (Best Seller)</span>
@@ -1664,29 +1680,29 @@
           </p>
         </div>
         <div>
-          <button type="button" class="btn-primary" style="padding: 15px 30px; font-size: 1rem;" onclick="openRentalModal('RENT_12M')">
+          <button type="button" class="btn-primary" style="padding: 15px 30px; font-size: 1rem;" data-open-rental="RENT_12M">
             Đăng ký thuê Combo 12 tháng
           </button>
         </div>
       </div>
 
-      <!-- Lưu ý điều kiện thuê -->
       <div class="rental-notice-box">
         <strong style="color: var(--navy);">Lưu ý khi đặt thuê máy tại Casio Hero Duy:</strong>
         <ul>
           <li><strong>Không cần thanh toán trên web:</strong> Bạn chỉ cần gửi thông tin đăng ký và ngày cần giao, shop sẽ liên hệ qua Zalo để xác nhận đơn và giao máy.</li>
           <li><strong>Chính sách giao nhận:</strong> Gói 1 ngày và 3 ngày chưa kèm phí ship; gói 1 tuần miễn phí ship chiều về; gói theo tháng và Combo 12 tháng miễn phí ship 2 chiều.</li>
-          <li><strong>Ưu đãi khách quen:</strong> Nếu bạn có mã Voucher từ shop, hãy nhập trực tiếp vào ô Voucher trong biểu mẫu đăng ký để được tự động trừ tiền theo đúng gói áp dụng.</li>
+          <li><strong>Ưu đãi khách quen:</strong> Nếu bạn có mã Voucher từ shop, hãy nhập trực tiếp vào ô Voucher trong biểu mẫu đăng ký để hệ thống kiểm tra và áp dụng tự động.</li>
         </ul>
       </div>
     </div>
   </section>
+
   <!-- ================= CHÍNH SÁCH CỬA HÀNG ================= -->
   <section class="section-block" id="chinh-sach">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">Minh Bạch & Rõ Ràng</div>
-        <h2 class="section-title">Chính Sách & Hướng Dẫn Mua Hàng</h2>
+        <div class="section-eyebrow">Minh Bạch &amp; Rõ Ràng</div>
+        <h2 class="section-title">Chính Sách &amp; Hướng Dẫn Mua Hàng</h2>
         <p class="section-desc">Các quy định về bảo hành, kiểm tra hàng và quy trình đặt mua tại Casio Hero Duy.</p>
       </div>
 
@@ -1700,7 +1716,7 @@
           <div class="policy-content" id="policyWarranty">Đang tải...</div>
         </div>
         <div class="policy-card">
-          <h3 class="policy-title">3. Chính sách kiểm tra & đổi trả</h3>
+          <h3 class="policy-title">3. Chính sách kiểm tra &amp; đổi trả</h3>
           <div class="policy-content" id="policyReturn">Đang tải...</div>
         </div>
         <div class="policy-card">
@@ -1730,18 +1746,18 @@
               <span class="contact-val" id="contactPhone">077 6767 179</span>
             </div>
             <div class="contact-row">
-              <span class="contact-label">Zalo tư vấn & xác nhận đơn</span>
+              <span class="contact-label">Zalo tư vấn &amp; xác nhận đơn</span>
               <span class="contact-val" id="contactZalo">058 723 1800</span>
             </div>
           </div>
 
-          <a href="https://zalo.me/0587231800" target="_blank" rel="noopener" class="btn-primary" id="contactZaloBtn">
+          <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-primary" id="contactZaloBtn">
             Nhắn tin Zalo ngay
           </a>
         </div>
 
         <div class="qr-box">
-          <img id="contactZaloQrImg" src="" alt="Mã QR Zalo Casio Hero Duy" style="display: none;" onclick="openImageLightbox(this.src, 'Mã QR Zalo Casio Hero Duy')" />
+          <img id="contactZaloQrImg" src="" alt="Mã QR Zalo Casio Hero Duy" style="display: none;" data-lightbox-caption="Mã QR Zalo Casio Hero Duy" />
           <div id="contactZaloQrPlaceholder" style="padding: 24px; color: var(--text-secondary); font-size: 0.88rem;">
             <strong>Mã QR Zalo Cửa Hàng</strong>
             <p style="margin-top: 6px;">(Hiển thị tự động sau khi cập nhật URL ảnh QR Zalo chính thức trong bảng Settings)</p>
@@ -1767,22 +1783,23 @@
         <div>
           <div class="footer-heading">Danh Mục Sản Phẩm</div>
           <ul class="footer-links">
-            <li><a href="#san-pham" onclick="selectCategory('CAT_01')">CASIO FX-570</a></li>
-            <li><a href="#san-pham" onclick="selectCategory('CAT_02')">CASIO FX-580VN X</a></li>
-            <li><a href="#san-pham" onclick="selectCategory('CAT_03')">CASIO FX-880</a></li>
-            <li><a href="#san-pham" onclick="selectCategory('CAT_04')">FLEXIO 799VN</a></li>
-            <li><a href="#san-pham" onclick="selectCategory('CAT_05')">VINACAL</a></li>
-            <li><a href="#san-pham" onclick="selectCategory('CAT_06')">CÁC DÒNG MÁY KHÁC</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_01">CASIO FX-570</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_02">CASIO FX-580VN X</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_03">CASIO FX-880</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_04">FLEXIO 799VN</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_05">VINACAL</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_06">CÁC DÒNG MÁY KHÁC</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Chính Sách & Hỗ Trợ</div>
+          <div class="footer-heading">Chính Sách &amp; Hỗ Trợ</div>
           <ul class="footer-links">
             <li><a href="#chinh-sach">Hướng dẫn mua hàng</a></li>
             <li><a href="#chinh-sach">Chính sách bảo hành</a></li>
             <li><a href="#chinh-sach">Chính sách đổi trả</a></li>
             <li><a href="#chinh-sach">Chính sách vận chuyển</a></li>
+            <li><a href="./chinh-sach-bao-mat.html" style="color: var(--gold); font-weight: 600;">Chính sách bảo mật dữ liệu</a></li>
           </ul>
         </div>
 
@@ -1793,7 +1810,7 @@
             <li id="footerPhone">SĐT: 077 6767 179</li>
             <li id="footerZalo">Zalo: 058 723 1800</li>
             <li style="margin-top: 10px;">
-              <a href="https://zalo.me/0587231800" target="_blank" rel="noopener" id="footerZaloLink" style="color: var(--gold); font-weight: 700;">
+              <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" id="footerZaloLink" style="color: var(--gold); font-weight: 700;">
                 → Kết nối Zalo cửa hàng
               </a>
             </li>
@@ -1802,7 +1819,7 @@
       </div>
 
       <div class="footer-bottom">
-        © <span id="copyrightYear">2026</span> CASIO HERO DUY. All rights reserved.
+        © <span id="copyrightYear">2026</span> CASIO HERO DUY. All rights reserved. · <a href="./chinh-sach-bao-mat.html" style="text-decoration: underline;">Chính sách bảo mật</a>
       </div>
     </div>
   </footer>
@@ -1812,16 +1829,16 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title">GỬI YÊU CẦU ĐẶT HÀNG</div>
-        <button class="modal-close" onclick="closeOrderModal()">×</button>
+        <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">×</button>
       </div>
       <div class="modal-body">
-        <form id="orderForm" onsubmit="submitOrderForm(event)">
+        <form id="orderForm">
           <input type="hidden" id="orderProductId" />
           <input type="hidden" id="orderTierId" />
           <input type="hidden" id="orderUnitPriceRaw" />
 
           <div class="selected-summary">
-            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">Sản phẩm & Phân khúc đã chọn</div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">Sản phẩm &amp; Phân khúc đã chọn</div>
             <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy); margin-top: 2px;" id="summaryProductName">-</div>
             <div style="font-size: 0.92rem; color: var(--text-primary);" id="summaryTierName">-</div>
           </div>
@@ -1844,7 +1861,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="orderQuantity">Số lượng *</label>
-              <input type="number" class="form-control" id="orderQuantity" value="1" min="1" max="50" required oninput="updateEstimatedTotal()" />
+              <input type="number" class="form-control" id="orderQuantity" value="1" min="1" max="50" required />
             </div>
           </div>
 
@@ -1855,34 +1872,41 @@
 
           <div class="form-group">
             <label class="form-label" for="customerName">Họ và tên người nhận *</label>
-            <input type="text" class="form-control" id="customerName" placeholder="Nhập đầy đủ họ và tên" required />
+            <input type="text" class="form-control" id="customerName" placeholder="Nhập đầy đủ họ và tên" maxlength="80" required />
           </div>
 
           <div class="form-group">
             <label class="form-label" for="customerPhone">Số điện thoại liên hệ / Zalo *</label>
-            <input type="tel" class="form-control" id="customerPhone" placeholder="Ví dụ: 0901234567" required />
+            <input type="tel" class="form-control" id="customerPhone" placeholder="Ví dụ: 0901234567" maxlength="15" required />
           </div>
 
-         <div class="form-row-2">
+          <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="customerCity">Tỉnh / Thành phố *</label>
-              <input type="text" class="form-control" id="customerCity" placeholder="VD: TP. Hồ Chí Minh" required />
+              <input type="text" class="form-control" id="customerCity" placeholder="VD: TP. Hồ Chí Minh" maxlength="60" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="customerWard">Phường / Xã *</label>
-              <input type="text" class="form-control" id="customerWard" placeholder="VD: P. Tân Thới Hiệp" required />
+              <input type="text" class="form-control" id="customerWard" placeholder="VD: P. Tân Thới Hiệp" maxlength="60" required />
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="customerStreet">Địa chỉ nhà chi tiết *</label>
-            <input type="text" class="form-control" id="customerStreet" placeholder="Số nhà, tên đường, tòa nhà / trường học..." required />
+            <input type="text" class="form-control" id="customerStreet" placeholder="Số nhà, tên đường, tòa nhà / trường học..." maxlength="100" required />
           </div>
 
           <label class="checkbox-group">
             <input type="checkbox" id="orderConfirmCheck" required />
             <span>Tôi xác nhận các thông tin đặt hàng trên là chính xác và đồng ý gửi yêu cầu đến Casio Hero Duy.</span>
           </label>
+
+          <label class="checkbox-group" style="margin-top: -8px;">
+            <input type="checkbox" id="orderPrivacyConsent" required />
+            <span>Tôi đã đọc và đồng ý với <a href="./chinh-sach-bao-mat.html" target="_blank" rel="noopener noreferrer" class="privacy-link">Chính sách bảo mật dữ liệu cá nhân</a> (NĐ 13/2023/NĐ-CP).</span>
+          </label>
+
+          <div class="turnstile-wrap" id="orderTurnstileBox"></div>
 
           <button type="submit" class="btn-primary" id="submitOrderBtn" style="width: 100%; background-color: var(--navy); color: var(--gold);">
             GỬI YÊU CẦU ĐẶT HÀNG
@@ -1891,18 +1915,19 @@
       </div>
     </div>
   </div>
-<!-- ================= MODAL BIỂU MẪU ĐẶT THUÊ MÁY ================= -->
+
+  <!-- ================= MODAL BIỂU MẪU ĐẶT THUÊ MÁY ================= -->
   <div class="modal-backdrop" id="rentalModal">
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title">ĐĂNG KÝ THUÊ MÁY TÍNH</div>
-        <button class="modal-close" onclick="closeRentalModal()">×</button>
+        <button type="button" class="modal-close" id="closeRentalModalBtn" aria-label="Đóng">×</button>
       </div>
       <div class="modal-body">
-        <form id="rentalForm" onsubmit="submitRentalForm(event)">
+        <form id="rentalForm">
           <div class="form-group">
             <label class="form-label" for="rentalPackageSelect">Gói thuê đã chọn *</label>
-            <select class="form-control" id="rentalPackageSelect" required onchange="recalculateRentalPrice()">
+            <select class="form-control" id="rentalPackageSelect" required>
               <option value="RENT_1D">Thuê chớp nhoáng 1 ngày — 69.000đ (Chưa gồm phí ship)</option>
               <option value="RENT_3D">Theo ngày (từ 3 ngày) — 89.000đ / 3 ngày (Chưa gồm phí ship)</option>
               <option value="RENT_7D">Theo tuần (7 ngày) — 129.000đ (Miễn phí ship chiều về)</option>
@@ -1925,7 +1950,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="rentalQuantity">Số lượng máy *</label>
-              <input type="number" class="form-control" id="rentalQuantity" value="1" min="1" max="30" required oninput="recalculateRentalPrice()" />
+              <input type="number" class="form-control" id="rentalQuantity" value="1" min="1" max="30" required />
             </div>
           </div>
 
@@ -1937,41 +1962,39 @@
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="rentalName">Họ và tên người nhận *</label>
-              <input type="text" class="form-control" id="rentalName" placeholder="Nhập đầy đủ họ và tên" required />
+              <input type="text" class="form-control" id="rentalName" placeholder="Nhập đầy đủ họ và tên" maxlength="80" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="rentalPhone">SĐT liên hệ / Zalo *</label>
-              <input type="tel" class="form-control" id="rentalPhone" placeholder="Ví dụ: 0901234567" required />
+              <input type="tel" class="form-control" id="rentalPhone" placeholder="Ví dụ: 0901234567" maxlength="15" required />
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="rentalCity">Tỉnh / Thành phố *</label>
-              <input type="text" class="form-control" id="rentalCity" placeholder="VD: TP. Hồ Chí Minh" required />
+              <input type="text" class="form-control" id="rentalCity" placeholder="VD: TP. Hồ Chí Minh" maxlength="60" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="rentalWard">Phường / Xã *</label>
-              <input type="text" class="form-control" id="rentalWard" placeholder="VD: P. Tân Thới Hiệp, Q.12" required />
+              <input type="text" class="form-control" id="rentalWard" placeholder="VD: P. Tân Thới Hiệp, Q.12" maxlength="60" required />
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="rentalStreet">Địa chỉ nhà chi tiết *</label>
-            <input type="text" class="form-control" id="rentalStreet" placeholder="Số nhà, tên đường, điểm hẹn nhận máy..." required />
+            <input type="text" class="form-control" id="rentalStreet" placeholder="Số nhà, tên đường, điểm hẹn nhận máy..." maxlength="100" required />
           </div>
 
-          <!-- Mã Voucher khách quen -->
           <div class="form-group">
             <label class="form-label" for="rentalVoucherInput">Mã Voucher ưu đãi (nếu có)</label>
             <div class="voucher-row">
-              <input type="text" class="form-control" id="rentalVoucherInput" placeholder="Nhập mật mã ưu đãi dành cho khách quen..." style="text-transform: uppercase;" />
-              <button type="button" class="btn-reset-filter" style="white-space: nowrap; background: var(--navy); color: var(--gold); border: none;" onclick="applyRentalVoucher()">Áp dụng</button>
+              <input type="text" class="form-control" id="rentalVoucherInput" placeholder="Nhập mật mã ưu đãi dành cho khách quen..." maxlength="40" style="text-transform: uppercase;" />
+              <button type="button" class="btn-reset-filter" id="applyVoucherBtn" style="white-space: nowrap; background: var(--navy); color: var(--gold); border: none;">Áp dụng</button>
             </div>
             <div id="rentalVoucherMsg" class="voucher-msg"></div>
           </div>
 
-          <!-- Bảng tính tiền tự động -->
           <div class="price-breakdown">
             <div class="price-breakdown-row">
               <span>Giá gói thuê dự kiến:</span>
@@ -1996,6 +2019,13 @@
             <span>Tôi xác nhận thông tin trên là chính xác, đồng ý gửi yêu cầu thuê (chưa cần thanh toán ngay) để Casio Hero Duy liên hệ xác nhận qua Zalo.</span>
           </label>
 
+          <label class="checkbox-group" style="margin-top: -8px;">
+            <input type="checkbox" id="rentalPrivacyConsent" required />
+            <span>Tôi đã đọc và đồng ý với <a href="./chinh-sach-bao-mat.html" target="_blank" rel="noopener noreferrer" class="privacy-link">Chính sách bảo mật dữ liệu cá nhân</a> (NĐ 13/2023/NĐ-CP).</span>
+          </label>
+
+          <div class="turnstile-wrap" id="rentalTurnstileBox"></div>
+
           <button type="submit" class="btn-primary" id="submitRentalBtn" style="width: 100%; background-color: var(--navy); color: var(--gold);">
             GỬI YÊU CẦU THUÊ MÁY
           </button>
@@ -2003,12 +2033,13 @@
       </div>
     </div>
   </div>
+
   <!-- ================= MODAL TIẾP NHẬN THÀNH CÔNG ================= -->
   <div class="modal-backdrop" id="successModal">
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title">ĐÃ TIẾP NHẬN YÊU CẦU ĐẶT HÀNG</div>
-        <button class="modal-close" onclick="closeSuccessModal()">×</button>
+        <button type="button" class="modal-close" id="closeSuccessModalBtn" aria-label="Đóng">×</button>
       </div>
       <div class="modal-body" style="text-align: center;">
         <div style="width: 56px; height: 56px; border-radius: 50%; background-color: rgba(24,134,91,0.12); color: var(--success); display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; margin-bottom: 14px;">✓</div>
@@ -2024,1033 +2055,34 @@
         </div>
 
         <div style="text-align: left; background-color: #F3F4F6; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-        <div style="font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; text-transform: uppercase;">
-          Nội dung đơn hàng (Tự động sao chép khi nhấn nút Zalo bên dưới):
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; text-transform: uppercase;">
+            Nội dung đơn hàng (Tự động sao chép khi nhấn nút Zalo bên dưới):
+          </div>
+          <pre id="zaloOrderPreviewText" style="font-family: inherit; font-size: 0.85rem; color: var(--text-primary); white-space: pre-wrap; margin: 0; line-height: 1.5;"></pre>
         </div>
-        <pre id="zaloOrderPreviewText" style="font-family: inherit; font-size: 0.85rem; color: var(--text-primary); white-space: pre-wrap; margin: 0; line-height: 1.5;"></pre>
-      </div>
 
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="https://zalo.me/0587231800" target="_blank" rel="noopener" class="btn-primary" id="successZaloBtn" onclick="copyOrderToClipboard()">
-          Copy thông tin đơn & Mở Zalo ngay
-        </a>
-        <button type="button" class="btn-reset-filter" onclick="copyOrderToClipboard(true)">Sao chép lại tin nhắn</button>
-        <button type="button" class="btn-reset-filter" onclick="closeSuccessModal()">Đóng cửa sổ</button>
-      </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-primary" id="successZaloBtn">
+            Copy thông tin đơn &amp; Mở Zalo ngay
+          </a>
+          <button type="button" class="btn-reset-filter" id="recopyOrderBtn">Sao chép lại tin nhắn</button>
+          <button type="button" class="btn-reset-filter" id="closeSuccessFooterBtn">Đóng cửa sổ</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ================= MODAL XEM ẢNH PHÓNG TO (LIGHTBOX) ================= -->
-  <div class="lightbox-backdrop" id="imageLightbox" onclick="closeImageLightbox(event)">
-    <div class="lightbox-inner" onclick="event.stopPropagation()">
-      <button type="button" class="lightbox-close" onclick="closeImageLightbox()" aria-label="Đóng ảnh">×</button>
+  <div class="lightbox-backdrop" id="imageLightbox">
+    <div class="lightbox-inner" id="lightboxInner">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Đóng ảnh">×</button>
       <img id="lightboxImgEl" class="lightbox-img" src="" alt="Xem ảnh chi tiết" />
       <div id="lightboxCaptionEl" class="lightbox-caption"></div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
   <div class="toast-box" id="toastBox"></div>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
-  <script>
-    /**
-     * CẤU HÌNH ĐƯỜNG DẪN WEB APP GOOGLE APPS SCRIPT
-     */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwx8CtdX26l16FzHmSlgVB7P0uL9tijjhXhJKc8mPndYFKzKVvJWZfN0xtML0IAlfar/exec';
-
-    // 6 Danh mục độc lập theo đúng thứ tự yêu cầu
-    const FIXED_CATEGORIES = [
-      {
-        id: 'CAT_01',
-        code: 'FX-570 SERIES',
-        name: 'CASIO FX-570',
-        desc: 'Bao gồm các phiên bản FX-570VN Plus, FX-570ES Plus mà cửa hàng kinh doanh.'
-      },
-      {
-        id: 'CAT_02',
-        code: 'FX-580VN X',
-        name: 'CASIO FX-580VN X',
-        desc: 'Bao gồm nhiều phân khúc giá, tình trạng và lựa chọn ngoại hình sản phẩm.'
-      },
-      {
-        id: 'CAT_03',
-        code: 'FX-880 SERIES',
-        name: 'CASIO FX-880',
-        desc: 'Bao gồm FX-880BTG, FX-880 Plus và các phiên bản liên quan tại cửa hàng.'
-      },
-      {
-        id: 'CAT_04',
-        code: 'FLEXIO 799VN',
-        name: 'FLEXIO 799VN',
-        desc: 'Bao gồm các phiên bản FLEXIO 799VN 2024, 2025 và 2026.'
-      },
-      {
-        id: 'CAT_05',
-        code: 'VINACAL',
-        name: 'VINACAL',
-        desc: 'Bao gồm dòng máy VINACAL 680EX Plus III và các phiên bản Vinacal chuyên dụng.'
-      },
-      {
-        id: 'CAT_06',
-        code: 'DÒNG MÁY KHÁC',
-        name: 'CÁC DÒNG MÁY KHÁC',
-        desc: 'Bao gồm các dòng máy tính học tập khác và phụ kiện liên quan tại cửa hàng.'
-      }
-    ];
-
-    // Dữ liệu dự phòng an toàn khi mất kết nối mạng hoặc API chưa phản hồi
-    const FALLBACK_DATA = {
-      settings: {
-        brand_name: 'CASIO HERO DUY',
-        brand_tagline: 'Chính hãng – Giá rẻ – Uy tín.',
-        hero_description: 'Chuyên cung cấp máy tính học tập, máy tính khoa học và các phụ kiện dành cho học sinh, sinh viên. Đặt cái tâm trong từng sản phẩm, luôn hướng đến trải nghiệm mua sắm thuận tiện và đáng tin cậy.',
-        logo_url: '',
-        hero_banner_url: '',
-        phone_number: '077 6767 179',
-        zalo_phone: '058 723 1800',
-        zalo_url: 'https://zalo.me/0587231800',
-        zalo_qr_url: '',
-        store_address: '308 Trương Thị Hoa, P. Tân Thới Hiệp, Q.12, TP.HCM',
-        about_text: 'Casio Hero Duy chuyên cung cấp các dòng máy tính khoa học phục vụ học tập và thi cử cho học sinh, sinh viên. Mọi sản phẩm trước khi đến tay khách hàng đều được kiểm tra kỹ lưỡng về bo mạch, màn hình hiển thị và độ nhạy phím bấm.',
-        policy_warranty: 'Chờ cập nhật nội dung chính sách bảo hành chính thức từ cửa hàng.',
-        policy_return: 'Hỗ trợ kiểm tra hàng trước khi thanh toán. Chi tiết đổi trả được áp dụng theo từng phân khúc sản phẩm cụ thể khi tư vấn qua Zalo.',
-        policy_shipping: 'Giao hàng toàn quốc. Khách hàng được kiểm tra ngoại hình và thử các phép tính cơ bản trước khi nhận máy.',
-        buying_guide: 'Bước 1: Chọn dòng máy và phân khúc giá phù hợp ngân sách.\nBước 2: Điền biểu mẫu yêu cầu đặt hàng trên website.\nBước 3: Kết nối Zalo với cửa hàng để xem hình ảnh/video máy thực tế và xác nhận đơn hàng.'
-      },
-      products: [
-        {
-          product_id: 'PROD_570_VNPLUS',
-          category_id: 'CAT_01',
-          product_name: 'CASIO FX-570VN PLUS',
-          description: 'CASIO FX-570 là dòng máy tính khoa học phục vụ nhu cầu học tập và tính toán. Phù hợp với học sinh, sinh viên và những người cần một thiết bị hỗ trợ các phép tính trong quá trình học tập.',
-          image_url: '',
-          display_order: 1,
-          is_visible: true
-        },
-        {
-          product_id: 'PROD_580_VNX',
-          category_id: 'CAT_02',
-          product_name: 'CASIO FX-580VN X',
-          description: 'Dòng máy tính khoa học tốc độ xử lý cao, màn hình hiển thị biểu thức tự nhiên tiếng Việt. Phù hợp với học sinh THPT, ôn thi đại học và sinh viên các ngành kỹ thuật, kinh tế.',
-          image_url: '',
-          display_order: 2,
-          is_visible: true
-        },
-        {
-          product_id: 'PROD_880_BTG',
-          category_id: 'CAT_03',
-          product_name: 'CASIO FX-880BTG',
-          description: 'Thế hệ máy tính khoa học mới tích hợp bảng tính, QR Code và hộp toán học trực quan. Phù hợp với học sinh theo chương trình giáo dục phổ thông mới và sinh viên đại học.',
-          image_url: '',
-          display_order: 3,
-          is_visible: true
-        },
-        {
-          product_id: 'PROD_FLEXIO_799',
-          category_id: 'CAT_04',
-          product_name: 'FLEXIO FX-799VN',
-          description: 'Dòng máy tính khoa học thiết kế hiện đại, hỗ trợ tính năng giải toán nhanh và cảnh báo pin yếu trên màn hình. Phù hợp với học sinh THCS, THPT và sinh viên.',
-          image_url: '',
-          display_order: 4,
-          is_visible: true
-        },
-        {
-          product_id: 'PROD_VINACAL_680',
-          category_id: 'CAT_05',
-          product_name: 'VINACAL 680EX PLUS III',
-          description: 'Dòng máy tính khoa học có phím bấm nhạy, hỗ trợ đầy đủ các phép tính đại số và giải phương trình. Phù hợp với học sinh, sinh viên cần thao tác tính toán nhanh.',
-          image_url: '',
-          display_order: 5,
-          is_visible: true
-        },
-        {
-          product_id: 'PROD_OTHER_01',
-          category_id: 'CAT_06',
-          product_name: 'CÁC DÒNG MÁY KHÁC & PHỤ KIỆN',
-          description: 'Tổng hợp các dòng máy tính học tập khác và phụ kiện phục vụ học tập, thi cử tại Casio Hero Duy.',
-          image_url: '',
-          display_order: 6,
-          is_visible: true
-        }
-      ],
-      tiers: [
-        {
-          tier_id: 'TIER_580_01',
-          product_id: 'PROD_580_VNX',
-          tier_name: 'Phân khúc Tiết kiệm (Ví dụ giao diện)',
-          price: 88000,
-          description: 'Phân khúc tiết kiệm, dành cho khách hàng có ngân sách thấp.',
-          condition: 'Chờ cửa hàng cập nhật mô tả ngoại hình thực tế.',
-          accessories: 'Nắp trượt bảo vệ',
-          warranty: 'Theo chính sách cửa hàng',
-          status: 'LIEN_HE',
-          image_url: '',
-          display_order: 1
-        },
-        {
-          tier_id: 'TIER_580_02',
-          product_id: 'PROD_580_VNX',
-          tier_name: 'Phân khúc Phổ thông (Ví dụ giao diện)',
-          price: 129000,
-          description: 'Phân khúc phổ thông phù hợp nhu cầu học tập hằng ngày.',
-          condition: 'Chờ cửa hàng cập nhật mô tả ngoại hình thực tế.',
-          accessories: 'Nắp trượt bảo vệ',
-          warranty: 'Theo chính sách cửa hàng',
-          status: 'CON_HANG',
-          image_url: '',
-          display_order: 2
-        },
-        {
-          tier_id: 'TIER_580_03',
-          product_id: 'PROD_580_VNX',
-          tier_name: 'Phân khúc Ngoại hình tốt (Ví dụ giao diện)',
-          price: 149000,
-          description: 'Phân khúc có ngoại hình và tình trạng tốt hơn.',
-          condition: 'Chờ cửa hàng cập nhật mô tả ngoại hình thực tế.',
-          accessories: 'Nắp trượt bảo vệ',
-          warranty: 'Theo chính sách cửa hàng',
-          status: 'CON_HANG',
-          image_url: '',
-          display_order: 3
-        },
-        {
-          tier_id: 'TIER_580_04',
-          product_id: 'PROD_580_VNX',
-          tier_name: 'Phân khúc Tuyển chọn (Ví dụ giao diện)',
-          price: 189000,
-          description: 'Phân khúc ưu tiên ngoại hình đẹp.',
-          condition: 'Chờ cửa hàng cập nhật mô tả ngoại hình thực tế.',
-          accessories: 'Nắp trượt bảo vệ',
-          warranty: 'Theo chính sách cửa hàng',
-          status: 'HET_HANG',
-          image_url: '',
-          display_order: 4
-        }
-      ]
-    };
-
-    let storeState = {
-      settings: {},
-      products: [],
-      tiers: [],
-      activeCategory: 'ALL'
-    };
-
-    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
-
-    // Khởi chạy tải dữ liệu khi mở trang
-    window.addEventListener('DOMContentLoaded', loadStoreData);
-
-    // Đóng Lightbox hoặc Modal khi nhấn phím ESC
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeImageLightbox();
-        closeOrderModal();
-        closeSuccessModal();
-      }
-    });
-
-    async function loadStoreData() {
-      if (!API_URL || API_URL.includes('DAN_URL_GOOGLE_APPS_SCRIPT')) {
-        applyStoreData(FALLBACK_DATA);
-        return;
-      }
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-      try {
-        const res = await fetch(API_URL + '?action=getPublicData', {
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        const json = await res.json();
-        if (json && json.success && json.data) {
-          applyStoreData(json.data);
-        } else {
-          applyStoreData(FALLBACK_DATA);
-          showToast('Đang hiển thị dữ liệu dự phòng. Vui lòng kiểm tra lại cấu hình API.');
-        }
-      } catch (err) {
-        clearTimeout(timeoutId);
-        console.warn('Không thể kết nối API, chuyển sang dữ liệu dự phòng an toàn:', err);
-        applyStoreData(FALLBACK_DATA);
-        showToast('Kết nối máy chủ chậm, hệ thống đang hiển thị dữ liệu dự phòng.');
-      }
-    }
-
-    function applyStoreData(data) {
-      storeState.settings = data.settings || FALLBACK_DATA.settings;
-      storeState.products = Array.isArray(data.products) ? data.products : [];
-      storeState.tiers = Array.isArray(data.tiers) ? data.tiers : [];
-
-      renderSettings();
-      renderCategories();
-      renderProducts();
-    }
-
-    function renderSettings() {
-      const s = storeState.settings;
-      const brandName = s.brand_name || 'CASIO HERO DUY';
-      document.getElementById('headerBrandName').textContent = brandName;
-      document.getElementById('heroBrandTitle').textContent = brandName;
-      document.getElementById('footerBrandName').textContent = brandName;
-
-      if (s.brand_tagline) document.getElementById('heroTagline').textContent = s.brand_tagline;
-      if (s.hero_description) document.getElementById('heroDescription').textContent = s.hero_description;
-      if (s.about_text) document.getElementById('aboutLeadText').textContent = s.about_text;
-
-      const logoImg = document.getElementById('headerLogoImg');
-      if (s.logo_url && String(s.logo_url).trim() !== '') {
-        logoImg.src = String(s.logo_url).trim();
-        logoImg.style.display = 'block';
-        logoImg.onerror = () => { logoImg.style.display = 'none'; };
-      } else {
-        logoImg.style.display = 'none';
-      }
-
-      const bannerImg = document.getElementById('heroBannerImg');
-      const bannerPlaceholder = document.getElementById('heroBannerPlaceholder');
-      if (s.hero_banner_url && String(s.hero_banner_url).trim() !== '') {
-        bannerImg.src = String(s.hero_banner_url).trim();
-        bannerImg.onload = () => {
-          bannerImg.style.display = 'block';
-          bannerPlaceholder.style.display = 'none';
-        };
-        bannerImg.onerror = () => {
-          bannerImg.style.display = 'none';
-          bannerPlaceholder.style.display = 'block';
-        };
-      }
-
-      document.getElementById('policyBuyingGuide').textContent = s.buying_guide || 'Đang cập nhật.';
-      document.getElementById('policyWarranty').textContent = s.policy_warranty || 'Đang cập nhật.';
-      document.getElementById('policyReturn').textContent = s.policy_return || 'Đang cập nhật.';
-      document.getElementById('policyShipping').textContent = s.policy_shipping || 'Đang cập nhật.';
-
-      const zaloUrl = (s.zalo_url && String(s.zalo_url).trim() !== '') ? String(s.zalo_url).trim() : 'https://zalo.me/0587231800';
-      document.getElementById('headerZaloBtn').href = zaloUrl;
-      document.getElementById('contactZaloBtn').href = zaloUrl;
-      document.getElementById('footerZaloLink').href = zaloUrl;
-      document.getElementById('successZaloBtn').href = zaloUrl;
-
-      document.getElementById('contactAddress').textContent = s.store_address || '308 Trương Thị Hoa, P. Tân Thới Hiệp, Q.12, TP.HCM';
-      document.getElementById('contactPhone').textContent = s.phone_number || '077 6767 179';
-      document.getElementById('contactZalo').textContent = s.zalo_phone || '058 723 1800';
-
-      document.getElementById('footerAddress').textContent = 'Đ/c: ' + (s.store_address || '308 Trương Thị Hoa, P. Tân Thới Hiệp, Q.12, TP.HCM');
-      document.getElementById('footerPhone').textContent = 'SĐT: ' + (s.phone_number || '077 6767 179');
-      document.getElementById('footerZalo').textContent = 'Zalo: ' + (s.zalo_phone || '058 723 1800');
-
-      const qrImg = document.getElementById('contactZaloQrImg');
-      const qrPlaceholder = document.getElementById('contactZaloQrPlaceholder');
-      const successQrWrap = document.getElementById('successQrWrap');
-      const successQrImg = document.getElementById('successZaloQrImg');
-
-      if (s.zalo_qr_url && String(s.zalo_qr_url).trim() !== '') {
-        qrImg.src = String(s.zalo_qr_url).trim();
-        successQrImg.src = String(s.zalo_qr_url).trim();
-        qrImg.onload = () => {
-          qrImg.style.display = 'block';
-          qrPlaceholder.style.display = 'none';
-          successQrWrap.style.display = 'block';
-        };
-        qrImg.onerror = () => {
-          qrImg.style.display = 'none';
-          qrPlaceholder.style.display = 'block';
-          successQrWrap.style.display = 'none';
-        };
-      }
-    }
-
-    function renderCategories() {
-      const grid = document.getElementById('categoriesGrid');
-      grid.innerHTML = FIXED_CATEGORIES.map(cat => {
-        const productsInCat = storeState.products.filter(p => String(p.category_id || '').trim() === cat.id);
-        const productIds = productsInCat.map(p => String(p.product_id || '').trim());
-        const tiersInCat = storeState.tiers.filter(t => productIds.includes(String(t.product_id || '').trim()));
-        const firstImgProduct = productsInCat.find(p => p.image_url && String(p.image_url).trim() !== '');
-        const isActive = storeState.activeCategory === cat.id;
-
-        const thumbHtml = firstImgProduct
-          ? `<img src="${escapeAttr(firstImgProduct.image_url)}" alt="${escapeAttr(cat.name)}" onerror="this.style.display='none'" />`
-          : `<div class="cat-code-badge">${escapeHtml(cat.code)}</div>`;
-
-        return `
-          <div class="cat-card ${isActive ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
-            <div>
-              <div class="cat-thumb">${thumbHtml}</div>
-              <h3 class="cat-name">${escapeHtml(cat.name)}</h3>
-              <p class="cat-desc">${escapeHtml(cat.desc)}</p>
-            </div>
-            <div class="cat-footer">
-              <span>${tiersInCat.length > 0 ? tiersInCat.length + ' phân khúc giá' : productsInCat.length + ' dòng máy'}</span>
-              <span>${isActive ? 'Đang chọn ✓' : 'Xem giá ↓'}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function selectCategory(catId) {
-      // Nếu nhấn lại vào chính danh mục đang chọn thì tự động mở lại tất cả 6 danh mục
-      if (catId !== 'ALL' && storeState.activeCategory === catId) {
-        storeState.activeCategory = 'ALL';
-      } else {
-        storeState.activeCategory = catId;
-      }
-
-      renderCategories();
-      renderProducts();
-
-      const statusEl = document.getElementById('filterStatusText');
-      if (storeState.activeCategory === 'ALL') {
-        statusEl.textContent = 'Đang hiển thị: Tất cả 6 danh mục sản phẩm';
-      } else {
-        const found = FIXED_CATEGORIES.find(c => c.id === storeState.activeCategory);
-        statusEl.textContent = 'Đang lọc theo danh mục: ' + (found ? found.name : storeState.activeCategory);
-
-        const filterBar = document.getElementById('filterBarSection');
-        if (filterBar) {
-          setTimeout(() => {
-            filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 50);
-        }
-      }
-    }
-
-    function renderProducts() {
-      const container = document.getElementById('productsContainer');
-      const filteredProducts = storeState.activeCategory === 'ALL'
-        ? storeState.products
-        : storeState.products.filter(p => String(p.category_id || '').trim() === storeState.activeCategory);
-
-      if (filteredProducts.length === 0) {
-        container.innerHTML = `
-          <div style="background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 40px; text-align: center;">
-            <h3 style="color: var(--navy); margin-bottom: 8px;">Danh mục này đang cập nhật sản phẩm</h3>
-            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">Vui lòng kết nối Zalo với Casio Hero Duy để được báo giá và gửi hình ảnh máy thực tế trong kho.</p>
-            <a href="${escapeAttr(storeState.settings.zalo_url || 'https://zalo.me/0587231800')}" target="_blank" rel="noopener" class="btn-primary">Liên hệ Zalo tư vấn</a>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filteredProducts.map(prod => {
-        const catInfo = FIXED_CATEGORIES.find(c => c.id === String(prod.category_id || '').trim());
-        const catLabel = catInfo ? catInfo.name : 'SẢN PHẨM CASIO HERO DUY';
-        const prodIdClean = String(prod.product_id || '').trim();
-        const prodTiers = storeState.tiers.filter(t => String(t.product_id || '').trim() === prodIdClean);
-        const hasProdImg = prod.image_url && String(prod.image_url).trim() !== '';
-        const cleanProdImg = hasProdImg ? String(prod.image_url).trim() : '';
-
-        const prodImgFrameHtml = hasProdImg
-          ? `
-            <div class="product-img-frame zoomable" onclick="openImageLightbox('${escapeJs(cleanProdImg)}', '${escapeJs(prod.product_name)}')">
-              <img src="${escapeAttr(cleanProdImg)}" alt="${escapeAttr(prod.product_name)}" onerror="this.parentElement.classList.remove('zoomable'); this.parentElement.onclick=null; this.parentElement.innerHTML='<div class=\\'img-empty-box\\'>Ảnh minh họa đang cập nhật</div>'" />
-              <span class="zoom-hint-badge">🔍 Nhấn phóng to</span>
-            </div>
-          `
-          : `
-            <div class="product-img-frame">
-              <div class="img-empty-box"><strong>${escapeHtml(prod.product_name)}</strong><br/>(Đang chờ cập nhật URL ảnh thực tế)</div>
-            </div>
-          `;
-
-        const tiersHtml = prodTiers.length > 0
-          ? `<div class="tiers-grid">${prodTiers.map(tier => renderTierCard(prod, tier)).join('')}</div>`
-          : `<div style="background: var(--white); border: 1px dashed var(--border); border-radius: 8px; padding: 20px; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
-              Hiện đang cập nhật các phân khúc giá cho dòng máy <strong>${escapeHtml(prod.product_name)}</strong>.
-              <a href="${escapeAttr(storeState.settings.zalo_url || 'https://zalo.me/0587231800')}" target="_blank" rel="noopener" style="color: var(--navy); font-weight: 700; text-decoration: underline; margin-left: 6px;">Nhấn để hỏi qua Zalo</a>
-             </div>`;
-
-        return `
-          <article class="product-block">
-            <div class="product-top">
-              ${prodImgFrameHtml}
-              <div>
-                <span class="product-meta-cat">${escapeHtml(catLabel)}</span>
-                <h3 class="product-name">${escapeHtml(prod.product_name)}</h3>
-                <p class="product-desc">${escapeHtml(prod.description || 'Đang cập nhật mô tả riêng cho dòng máy này.')}</p>
-                <div class="product-note">
-                  Mỗi phân khúc giá bên dưới tương ứng với tình trạng ngoại hình và phụ kiện đi kèm riêng biệt. Bạn có thể <strong>nhấn trực tiếp vào ảnh</strong> để phóng to xem chi tiết máy và chọn phân khúc <strong>Còn hàng</strong> để đặt mua.
-                </div>
-              </div>
-            </div>
-            <div class="tiers-container">
-              <div class="tiers-heading">
-                <span>Các Lựa Chọn Phân Khúc Giá (${prodTiers.length})</span>
-                <span style="font-size: 0.8rem; font-weight: 500; text-transform: none; color: var(--text-secondary);">🔍 Nhấn vào hình ảnh từng phân khúc để xem ảnh lớn</span>
-              </div>
-              ${tiersHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderTierCard(prod, tier) {
-      const status = String(tier.status || 'CON_HANG').trim();
-      let badgeLabel = 'Còn hàng';
-      if (status === 'LIEN_HE') badgeLabel = 'Liên hệ thêm';
-      if (status === 'HET_HANG') badgeLabel = 'Hết hàng';
-
-      const priceFormatted = Number(tier.price || 0).toLocaleString('vi-VN') + 'đ';
-      const hasTierImg = tier.image_url && String(tier.image_url).trim() !== '';
-      const cleanTierImg = hasTierImg ? String(tier.image_url).trim() : '';
-      const lightboxCaption = `${prod.product_name} — ${tier.tier_name} (${priceFormatted})`;
-
-      const tierImgHtml = hasTierImg
-        ? `
-          <div class="tier-thumb zoomable" onclick="openImageLightbox('${escapeJs(cleanTierImg)}', '${escapeJs(lightboxCaption)}')">
-            <img src="${escapeAttr(cleanTierImg)}" alt="${escapeAttr(tier.tier_name)}" onerror="this.parentElement.style.display='none'" />
-            <span class="zoom-hint-badge">🔍 Phóng to</span>
-          </div>
-        `
-        : '';
-
-      const specs = [];
-      if (tier.condition) specs.push(`<div class="tier-spec-row"><strong>Ngoại hình:</strong> ${escapeHtml(tier.condition)}</div>`);
-      if (tier.description) specs.push(`<div class="tier-spec-row"><strong>Mô tả:</strong> ${escapeHtml(tier.description)}</div>`);
-      if (tier.accessories) specs.push(`<div class="tier-spec-row"><strong>Phụ kiện:</strong> ${escapeHtml(tier.accessories)}</div>`);
-      if (tier.warranty) specs.push(`<div class="tier-spec-row"><strong>Bảo hành:</strong> ${escapeHtml(tier.warranty)}</div>`);
-
-      let actionButtonHtml = '';
-      if (status === 'CON_HANG') {
-        actionButtonHtml = `
-          <button type="button" class="btn-tier-order" onclick="openOrderModal('${escapeJs(prod.product_id)}', '${escapeJs(tier.tier_id)}')">
-            Chọn đặt phân khúc này
-          </button>
-        `;
-      } else if (status === 'LIEN_HE') {
-        const zaloLink = storeState.settings.zalo_url || 'https://zalo.me/0587231800';
-        actionButtonHtml = `
-          <a href="${escapeAttr(zaloLink)}" target="_blank" rel="noopener" class="btn-tier-zalo">
-            Liên hệ Zalo tư vấn
-          </a>
-        `;
-      } else {
-        actionButtonHtml = `
-          <button type="button" class="btn-tier-disabled" disabled>
-            Tạm hết hàng
-          </button>
-        `;
-      }
-
-      return `
-        <div class="tier-card">
-          <div>
-            <div class="tier-top-bar">
-              <div class="tier-name">${escapeHtml(tier.tier_name)}</div>
-              <span class="status-badge status-${escapeAttr(status)}">${badgeLabel}</span>
-            </div>
-            <div class="tier-price">${priceFormatted}</div>
-            ${tierImgHtml}
-            <div class="tier-specs">
-              ${specs.join('')}
-            </div>
-          </div>
-          <div>${actionButtonHtml}</div>
-        </div>
-      `;
-    }
-
-    /* ================= XỬ LÝ PHÓNG TO ẢNH (LIGHTBOX) ================= */
-    function openImageLightbox(imgUrl, captionText) {
-      const cleanUrl = String(imgUrl || '').trim();
-      if (!cleanUrl) return;
-      const modal = document.getElementById('imageLightbox');
-      const imgEl = document.getElementById('lightboxImgEl');
-      const capEl = document.getElementById('lightboxCaptionEl');
-
-      imgEl.src = cleanUrl;
-      capEl.textContent = captionText || 'CASIO HERO DUY';
-      modal.classList.add('open');
-    }
-
-    function closeImageLightbox() {
-      const modal = document.getElementById('imageLightbox');
-      const imgEl = document.getElementById('lightboxImgEl');
-      modal.classList.remove('open');
-      setTimeout(() => {
-        if (!modal.classList.contains('open')) {
-          imgEl.src = '';
-        }
-      }, 150);
-    }
-
-    /* ================= XỬ LÝ MODAL ĐẶT HÀNG ================= */
-    function openOrderModal(productId, tierId) {
-      const prod = storeState.products.find(p => String(p.product_id || '').trim() === String(productId || '').trim());
-      const tier = storeState.tiers.find(t => String(t.tier_id || '').trim() === String(tierId || '').trim());
-
-      if (!prod || !tier) {
-        showToast('Không tìm thấy thông tin phân khúc đã chọn.');
-        return;
-      }
-
-      if (String(tier.status || '').trim() !== 'CON_HANG') {
-        showToast('Phân khúc này hiện không thể đặt trực tiếp.');
-        return;
-      }
-
-      document.getElementById('orderProductId').value = prod.product_id;
-      document.getElementById('orderTierId').value = tier.tier_id;
-      document.getElementById('orderUnitPriceRaw').value = Number(tier.price || 0);
-
-      document.getElementById('summaryProductName').textContent = prod.product_name;
-      document.getElementById('summaryTierName').textContent = tier.tier_name + ' — ' + Number(tier.price || 0).toLocaleString('vi-VN') + 'đ';
-
-      document.getElementById('orderProductName').value = prod.product_name;
-      document.getElementById('orderTierName').value = tier.tier_name;
-      document.getElementById('orderPriceDisplay').value = Number(tier.price || 0).toLocaleString('vi-VN') + 'đ';
-      document.getElementById('orderQuantity').value = 1;
-      document.getElementById('orderConfirmCheck').checked = false;
-
-      updateEstimatedTotal();
-      document.getElementById('orderModal').classList.add('open');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('orderModal').classList.remove('open');
-    }
-
-    function closeSuccessModal() {
-      document.getElementById('successModal').classList.remove('open');
-    }
-
-    function updateEstimatedTotal() {
-      const unitPrice = Number(document.getElementById('orderUnitPriceRaw').value || 0);
-      const qty = Math.max(1, parseInt(document.getElementById('orderQuantity').value || '1', 10));
-      const total = unitPrice * qty;
-      document.getElementById('orderTotalDisplay').value = total.toLocaleString('vi-VN') + 'đ';
-    }
-
-    async function submitOrderForm(e) {
-      
-      e.preventDefault();
-
-      if (!API_URL || API_URL.includes('DAN_URL_GOOGLE_APPS_SCRIPT')) {
-        showToast('Cửa hàng đang hoàn tất kết nối Google Sheets. Vui lòng liên hệ Zalo để đặt hàng trực tiếp!');
-        return;
-      }
-
-      const customerName = document.getElementById('customerName').value.trim();
-      const customerPhone = document.getElementById('customerPhone').value.trim().replace(/\s+/g, '');
-  const customerCity = document.getElementById('customerCity').value.trim();
-      const customerWard = document.getElementById('customerWard').value.trim();
-      const customerStreet = document.getElementById('customerStreet').value.trim();
-
-      if (!customerCity || !customerWard || !customerStreet) {
-        showToast('Vui lòng nhập đầy đủ cả 3 thông tin: Thành phố, Phường/Xã và Địa chỉ nhà chi tiết.');
-        return;
-      }
-      const customerAddress = `${customerStreet}, ${customerWard}, ${customerCity}`;
-      const quantity = parseInt(document.getElementById('orderQuantity').value, 10);
-      const confirmed = document.getElementById('orderConfirmCheck').checked;
-
-      if (!/^0\d{9,10}$/.test(customerPhone)) {
-        showToast('Vui lòng nhập số điện thoại hợp lệ (10-11 chữ số bắt đầu bằng số 0).');
-        return;
-      }
-
-      if (!confirmed) {
-        showToast('Vui lòng tích chọn xác nhận thông tin đặt hàng.');
-        return;
-      }
-
-      const submitBtn = document.getElementById('submitOrderBtn');
-      const originalBtnText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'ĐANG GỬI YÊU CẦU...';
-
-      try {
-        const payload = {
-          action: 'submitOrder',
-          order: {
-            customer_name: customerName,
-            phone: customerPhone,
-            address: customerAddress,
-            product_id: document.getElementById('orderProductId').value,
-            tier_id: document.getElementById('orderTierId').value,
-            quantity: quantity
-          }
-        };
-
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-     if (result && result.success && result.order) {
-        const ord = result.order;
-        const totalFormatted = Number(ord.total_amount || 0).toLocaleString('vi-VN') + 'đ';
-
-        window.latestOrderZaloText =
-          `Chào Casio Hero Duy, mình vừa đặt hàng trên website:\n` +
-          `- Mã đơn: ${ord.order_id}\n` +
-          `- Sản phẩm: ${ord.product_name}\n` +
-          `- Phân khúc: ${ord.tier_name}\n` +
-          `- Số lượng: ${ord.quantity}\n` +
-          `- Tổng tiền: ${totalFormatted}\n` +
-          `- Người nhận: ${customerName} (${customerPhone})\n` +
-          `- Địa chỉ: ${customerAddress}\n` +
-          `Shop kiểm tra và gửi hình ảnh máy thực tế giúp mình nhé!`;
-
-        const previewEl = document.getElementById('zaloOrderPreviewText');
-        if (previewEl) {
-          previewEl.textContent = window.latestOrderZaloText;
-        }
-
-        closeOrderModal();
-        document.getElementById('orderForm').reset();
-        document.getElementById('successOrderId').textContent = ord.order_id;
-        document.getElementById('successModal').classList.add('open');
-
-        // Tự động copy sẵn vào bộ nhớ tạm ngay khi vừa hiện bảng thành công
-        copyOrderToClipboard(false);
-      } else {
-        showToast(result.message || 'Không thể gửi yêu cầu đặt hàng. Vui lòng thử lại hoặc nhắn Zalo.');
-      }
-     } catch (err) {
-        showToast('Lỗi kết nối máy chủ. Vui lòng kiểm tra mạng hoặc liên hệ Zalo cửa hàng.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
-    }
-
-    function copyOrderToClipboard(showNotice = true) {
-      const textToCopy = window.latestOrderZaloText || '';
-      if (!textToCopy) return;
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          if (showNotice) {
-            showToast('Đã sao chép thông tin đơn hàng! Bạn chỉ cần nhấn Dán (Paste) vào khung chat Zalo.');
-          }
-        }).catch(() => {
-          fallbackCopyOrderText(textToCopy, showNotice);
-        });
-      } else {
-        fallbackCopyOrderText(textToCopy, showNotice);
-      }
-    }
-
-    function fallbackCopyOrderText(text, showNotice) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.style.position = 'fixed';
-      tempInput.style.left = '-9999px';
-      document.body.appendChild(tempInput);
-      tempInput.focus();
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        if (showNotice) {
-          showToast('Đã sao chép thông tin đơn hàng! Bạn chỉ cần nhấn Dán (Paste) vào khung chat Zalo.');
-        }
-      } catch (err) {
-        console.warn('Không thể tự động copy:', err);
-      }
-      document.body.removeChild(tempInput);
-    }
-
-
-    /* ================= TIỆN ÍCH GIAO DIỆN ================= */
-    function toggleMobileNav() {
-      document.getElementById('mainNav').classList.toggle('open');
-    }
-
-    function closeMobileNav() {
-      document.getElementById('mainNav').classList.remove('open');
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.style.display = 'block';
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.style.display = 'none';
-      }, 4200);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, '&#39;');
-    }
-
-    function escapeJs(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-    /* ================= LOGIC DỊCH VỤ THUÊ MÁY & VOUCHER ================= */
-    const RENTAL_PACKAGES = {
-      RENT_1D:  { id: 'RENT_1D',  name: 'Thuê chớp nhoáng 1 ngày',       price: 69000,  shipNote: 'Chưa gồm phí ship' },
-      RENT_3D:  { id: 'RENT_3D',  name: 'Theo ngày (từ 3 ngày trở lên)', price: 89000,  shipNote: 'Chưa gồm phí ship' },
-      RENT_7D:  { id: 'RENT_7D',  name: 'Theo tuần (7 ngày)',            price: 129000, shipNote: 'Miễn phí ship chiều về' },
-      RENT_30D: { id: 'RENT_30D', name: 'Theo tháng',                    price: 179000, shipNote: 'Miễn phí ship 2 chiều đi & về' },
-      RENT_12M: { id: 'RENT_12M', name: 'Combo 12 tháng (Siêu tiết kiệm)', price: 249000, shipNote: 'Miễn phí ship 2 chiều (~700đ/ngày)' }
-    };
-
-    /**
-     * CẤU HÌNH MẬT MÃ VOUCHER CHO KHÁCH QUEN
-     * Bạn tự sửa tên mã, % giảm (discountPercent) và các gói được phép áp dụng (allowedPackages)
-     */
-const RENTAL_VOUCHERS = {
-      'KHACHHANGTHANTHIET': {
-        packageDiscounts: {
-          RENT_1D: 50,
-          RENT_3D: 50,
-          RENT_7D: 20
-        }
-      }
-    };
-
-    let activeRentalVoucherCode = '';
-
-    function openRentalModal(packageId) {
-      const selectEl = document.getElementById('rentalPackageSelect');
-      if (packageId && RENTAL_PACKAGES[packageId]) {
-        selectEl.value = packageId;
-      }
-
-      // Chặn chọn ngày trong quá khứ
-      const dateInput = document.getElementById('rentalDeliveryDate');
-      const todayStr = new Date().toISOString().split('T')[0];
-      dateInput.min = todayStr;
-      if (!dateInput.value) dateInput.value = todayStr;
-
-      document.getElementById('rentalQuantity').value = 1;
-      document.getElementById('rentalConfirmCheck').checked = false;
-      activeRentalVoucherCode = '';
-      document.getElementById('rentalVoucherInput').value = '';
-      document.getElementById('rentalVoucherMsg').textContent = '';
-
-      recalculateRentalPrice();
-      document.getElementById('rentalModal').classList.add('open');
-    }
-
-    function closeRentalModal() {
-      document.getElementById('rentalModal').classList.remove('open');
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeRentalModal();
-    });
-
-function applyRentalVoucher() {
-      const inputEl = document.getElementById('rentalVoucherInput');
-      const msgEl = document.getElementById('rentalVoucherMsg');
-      const code = inputEl.value.trim().toUpperCase();
-
-      if (!code) {
-        activeRentalVoucherCode = '';
-        msgEl.textContent = '';
-        msgEl.className = 'voucher-msg';
-        recalculateRentalPrice();
-        return;
-      }
-
-      const voucher = RENTAL_VOUCHERS[code];
-      if (!voucher) {
-        activeRentalVoucherCode = '';
-        msgEl.textContent = '✕ Mã voucher không đúng hoặc không còn hiệu lực.';
-        msgEl.className = 'voucher-msg err';
-        recalculateRentalPrice();
-        return;
-      }
-
-      const currentPkgId = document.getElementById('rentalPackageSelect').value;
-      const discountPct = voucher.packageDiscounts ? voucher.packageDiscounts[currentPkgId] : 0;
-
-      if (!discountPct) {
-        activeRentalVoucherCode = '';
-        const allowedNames = Object.keys(voucher.packageDiscounts || {})
-          .map(id => RENTAL_PACKAGES[id] ? RENTAL_PACKAGES[id].name : id)
-          .join(', ');
-        msgEl.textContent = `✕ Mã "${code}" không áp dụng cho gói này. Chỉ áp dụng cho: ${allowedNames}.`;
-        msgEl.className = 'voucher-msg err';
-        recalculateRentalPrice();
-        return;
-      }
-
-      activeRentalVoucherCode = code;
-      msgEl.textContent = `✓ Đã áp dụng mã "${code}" — Giảm ${discountPct}% tiền thuê!`;
-      msgEl.className = 'voucher-msg ok';
-      recalculateRentalPrice();
-    }
-
-    function recalculateRentalPrice() {
-      const pkgId = document.getElementById('rentalPackageSelect').value;
-      const pkg = RENTAL_PACKAGES[pkgId] || RENTAL_PACKAGES.RENT_1D;
-      const qty = Math.max(1, parseInt(document.getElementById('rentalQuantity').value || '1', 10));
-      const subtotal = pkg.price * qty;
-
-      let discountAmount = 0;
-      let discountPercent = 0;
-
-      if (activeRentalVoucherCode && RENTAL_VOUCHERS[activeRentalVoucherCode]) {
-        const v = RENTAL_VOUCHERS[activeRentalVoucherCode];
-        const pct = v.packageDiscounts ? v.packageDiscounts[pkgId] : 0;
-        const msgEl = document.getElementById('rentalVoucherMsg');
-
-        if (pct) {
-          discountPercent = pct;
-          discountAmount = Math.round(subtotal * (discountPercent / 100));
-          msgEl.textContent = `✓ Đã áp dụng mã "${activeRentalVoucherCode}" — Giảm ${discountPercent}% tiền thuê!`;
-          msgEl.className = 'voucher-msg ok';
-        } else {
-          const allowedNames = Object.keys(v.packageDiscounts || {})
-            .map(id => RENTAL_PACKAGES[id] ? RENTAL_PACKAGES[id].name : id)
-            .join(', ');
-          msgEl.textContent = `✕ Mã "${activeRentalVoucherCode}" chỉ áp dụng cho: ${allowedNames}.`;
-          msgEl.className = 'voucher-msg err';
-          activeRentalVoucherCode = '';
-        }
-      }
-
-      const finalTotal = Math.max(0, subtotal - discountAmount);
-
-      document.getElementById('rentalSubtotalDisplay').textContent = subtotal.toLocaleString('vi-VN') + 'đ';
-      document.getElementById('rentalShipNoteDisplay').textContent = pkg.shipNote;
-
-      const discountRow = document.getElementById('rentalDiscountRow');
-      if (discountAmount > 0) {
-        discountRow.style.display = 'flex';
-        document.getElementById('rentalDiscountLabel').textContent = `Voucher ${activeRentalVoucherCode} (-${discountPercent}%):`;
-        document.getElementById('rentalDiscountDisplay').textContent = '-' + discountAmount.toLocaleString('vi-VN') + 'đ';
-      } else {
-        discountRow.style.display = 'none';
-      }
-
-      document.getElementById('rentalFinalTotalDisplay').textContent = finalTotal.toLocaleString('vi-VN') + 'đ';
-      return { pkg, qty, subtotal, discountAmount, discountPercent, finalTotal };
-    }
-
-    function formatDateVN(isoDate) {
-      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
-      const [y, m, d] = isoDate.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    async function submitRentalForm(e) {
-      e.preventDefault();
-
-      const customerName = document.getElementById('rentalName').value.trim();
-      const customerPhone = document.getElementById('rentalPhone').value.trim().replace(/\s+/g, '');
-      const city = document.getElementById('rentalCity').value.trim();
-      const ward = document.getElementById('rentalWard').value.trim();
-      const street = document.getElementById('rentalStreet').value.trim();
-      const deliveryDateRaw = document.getElementById('rentalDeliveryDate').value;
-      const modelName = document.getElementById('rentalModel').value;
-      const confirmed = document.getElementById('rentalConfirmCheck').checked;
-
-      if (!/^0\d{9,10}$/.test(customerPhone)) {
-        showToast('Vui lòng nhập số điện thoại hợp lệ (10-11 chữ số bắt đầu bằng số 0).');
-        return;
-      }
-
-      if (!city || !ward || !street) {
-        showToast('Vui lòng điền đầy đủ cả 3 ô: Tỉnh/Thành phố, Phường/Xã và Địa chỉ nhà chi tiết.');
-        return;
-      }
-
-      if (!deliveryDateRaw) {
-        showToast('Vui lòng chọn ngày cần giao máy.');
-        return;
-      }
-
-      if (!confirmed) {
-        showToast('Vui lòng tích chọn xác nhận thông tin đăng ký thuê.');
-        return;
-      }
-
-      const calc = recalculateRentalPrice();
-      const fullAddress = `${street}, ${ward}, ${city}`;
-      const deliveryDateVN = formatDateVN(deliveryDateRaw);
-      const voucherText = activeRentalVoucherCode
-        ? `${activeRentalVoucherCode} (Giảm ${calc.discountPercent}%: -${calc.discountAmount.toLocaleString('vi-VN')}đ)`
-        : 'Không có';
-
-      const btn = document.getElementById('submitRentalBtn');
-      const oldText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'ĐANG GỬI YÊU CẦU THUÊ...';
-
-      try {
-        const payload = {
-          action: 'submitRentalOrder',
-          rental: {
-            customer_name: customerName,
-            phone: customerPhone,
-            address: fullAddress,
-            model_name: modelName,
-            package_id: calc.pkg.id,
-            package_name: calc.pkg.name,
-            ship_note: calc.pkg.shipNote,
-            delivery_date: deliveryDateVN,
-            voucher_code: voucherText,
-            quantity: calc.qty,
-            subtotal: calc.subtotal,
-            discount_amount: calc.discountAmount,
-            total_amount: calc.finalTotal
-          }
-        };
-
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-        if (result && result.success && result.order) {
-          const ord = result.order;
-          const totalFormatted = Number(ord.total_amount || 0).toLocaleString('vi-VN') + 'đ';
-
-          window.latestOrderZaloText =
-            `Chào Casio Hero Duy, mình vừa đăng ký THUÊ MÁY trên website:\n` +
-            `- Mã đơn thuê: ${ord.order_id}\n` +
-            `- Dòng máy: ${modelName}\n` +
-            `- Gói thuê: ${calc.pkg.name} (${calc.pkg.shipNote})\n` +
-            `- Số lượng: ${calc.qty}\n` +
-            `- Ngày cần giao: ${deliveryDateVN}\n` +
-            `- Mã Voucher: ${voucherText}\n` +
-            `- Tổng tiền thuê dự kiến: ${totalFormatted}\n` +
-            `- Người nhận: ${customerName} (${customerPhone})\n` +
-            `- Địa chỉ: ${fullAddress}\n` +
-            `Shop xác nhận đơn thuê giúp mình nhé!`;
-
-          const previewEl = document.getElementById('zaloOrderPreviewText');
-          if (previewEl) previewEl.textContent = window.latestOrderZaloText;
-
-          closeRentalModal();
-          document.getElementById('rentalForm').reset();
-          document.getElementById('successOrderId').textContent = ord.order_id;
-          document.getElementById('successModal').classList.add('open');
-          copyOrderToClipboard(false);
-        } else {
-          showToast((result && result.message) || 'Không thể gửi yêu cầu thuê. Vui lòng thử lại hoặc nhắn Zalo.');
-        }
-      } catch (err) {
-        showToast('Lỗi kết nối máy chủ. Vui lòng kiểm tra mạng hoặc liên hệ Zalo cửa hàng.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = oldText;
-      }
-    }
-  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
