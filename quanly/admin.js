@@ -72,6 +72,11 @@ function bindAdminEvents() {
   document.getElementById('set_hero_banner_url').addEventListener('input', (e) => previewImage(e.target.value, 'bannerPreview', 'bannerStatus'));
   document.getElementById('set_zalo_qr_url').addEventListener('input', (e) => previewImage(e.target.value, 'qrPreview', 'qrStatus'));
 
+  // Gắn sự kiện tải ảnh trực tiếp từ máy lên Google Drive cho cả 5 ô ảnh
+  document.querySelectorAll('input[type="file"][data-upload-target]').forEach(fileInput => {
+    fileInput.addEventListener('change', handleFileSelectUpload);
+  });
+
   // Table delegations
   document.getElementById('adminProductsTable').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-act]');
@@ -568,6 +573,143 @@ async function changePasswordForm(e) {
     document.getElementById('newAdminPass').value = '';
   }
   showToast(res.message);
+}
+
+/* ================= TẢI ẢNH TRỰC TIẾP TỪ MÁY LÊN GOOGLE DRIVE ================= */
+async function handleFileSelectUpload(e) {
+  const input = e.target;
+  const file = input.files && input.files[0];
+  if (!file) return;
+
+  const targetInputId = input.dataset.uploadTarget;
+  const previewImgId = input.dataset.previewImg;
+  const statusId = input.dataset.previewStatus;
+  const btnId = input.dataset.uploadBtn;
+  const prefix = input.dataset.uploadPrefix || 'img';
+
+  const statusEl = document.getElementById(statusId);
+  const btnEl = btnId ? document.getElementById(btnId) : null;
+  const originalBtnText = btnEl ? btnEl.textContent : '';
+
+  if (!file.type || !file.type.startsWith('image/')) {
+    showToast('Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP...).');
+    input.value = '';
+    return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    showToast('Ảnh gốc quá lớn (vượt quá 15MB). Vui lòng chọn ảnh nhẹ hơn.');
+    input.value = '';
+    return;
+  }
+
+  try {
+    if (btnEl) {
+      btnEl.classList.add('uploading');
+      btnEl.textContent = '⏳ Đang tải lên...';
+    }
+    if (statusEl) {
+      statusEl.textContent = '⏳ Đang tối ưu kích thước và tải ảnh lên Google Drive...';
+      statusEl.style.color = 'var(--navy)';
+    }
+
+    const prepared = await compressImageForUpload(file, prefix);
+    const res = await apiPost({
+      action: 'uploadImage',
+      fileName: file.name,
+      mimeType: prepared.mimeType,
+      base64: prepared.base64,
+      prefix: prefix
+    });
+
+    if (res && res.success && res.url) {
+      const targetInput = document.getElementById(targetInputId);
+      if (targetInput) {
+        targetInput.value = res.url;
+      }
+      previewImage(res.url, previewImgId, statusId);
+      showToast('Tải ảnh lên Google Drive thành công! Hãy bấm nút Lưu bên dưới để cập nhật.');
+    } else {
+      const msg = (res && res.message) || 'Không thể tải ảnh lên Google Drive.';
+      if (statusEl) {
+        statusEl.textContent = '✕ ' + msg;
+        statusEl.style.color = 'var(--danger)';
+      }
+      showToast(msg);
+    }
+  } catch (err) {
+    const errMsg = (err && err.message) ? err.message : 'Lỗi kết nối khi tải ảnh lên Drive.';
+    if (statusEl) {
+      statusEl.textContent = '✕ ' + errMsg;
+      statusEl.style.color = 'var(--danger)';
+    }
+    showToast(errMsg);
+  } finally {
+    if (btnEl) {
+      btnEl.classList.remove('uploading');
+      btnEl.textContent = originalBtnText;
+    }
+    input.value = '';
+  }
+}
+
+function compressImageForUpload(file, prefix) {
+  return new Promise((resolve, reject) => {
+    // Giữ nguyên định dạng PNG cho Logo / QR nhỏ để nét và giữ nền trong suốt
+    const keepOriginalPng = (file.type === 'image/png' && (prefix === 'logo' || prefix === 'qr-zalo') && file.size <= 800 * 1024);
+    const keepOriginalGif = (file.type === 'image/gif' && file.size <= 1500 * 1024);
+
+    if (keepOriginalPng || keepOriginalGif) {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ base64: String(reader.result || ''), mimeType: file.type });
+      reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh từ máy.'));
+      reader.readAsDataURL(file);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = (prefix === 'banner') ? 1600 : 1280;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Logo/QR giữ PNG trong suốt; ảnh máy tính/banner xuất JPEG nhẹ
+        const outMime = (file.type === 'image/png' && (prefix === 'logo' || prefix === 'qr-zalo'))
+          ? 'image/png'
+          : 'image/jpeg';
+
+        if (outMime === 'image/jpeg') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const dataUrl = outMime === 'image/jpeg'
+          ? canvas.toDataURL('image/jpeg', 0.84)
+          : canvas.toDataURL('image/png');
+        resolve({ base64: dataUrl, mimeType: outMime });
+      };
+      img.onerror = () => reject(new Error('Tệp ảnh bị lỗi hoặc trình duyệt không hỗ trợ định dạng này (nếu là HEIC trên iPhone hãy đổi sang JPG).'));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh từ máy.'));
+    reader.readAsDataURL(file);
+  });
 }
 
 function previewImage(url, imgId, statusId) {

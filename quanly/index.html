@@ -344,6 +344,34 @@
       }
     }
   
+  
+    .upload-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .upload-input-row .form-control {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .upload-btn {
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .upload-btn.uploading {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
   </style>
 </head>
 <body>
@@ -441,7 +469,11 @@
               </div>
               <div class="form-group full">
                 <label class="form-label">URL Hình ảnh đại diện dòng máy</label>
-                <input type="url" id="prodImgUrl" class="form-control" placeholder="https://..." />
+                <div class="upload-input-row">
+                  <input type="url" id="prodImgUrl" class="form-control" placeholder="Dán link https://... hoặc bấm Tải ảnh từ máy" />
+                  <label class="btn btn-navy upload-btn" for="prodImgFile" id="prodImgUploadBtn">📤 Tải ảnh từ máy</label>
+                  <input type="file" id="prodImgFile" class="hidden-file-input" accept="image/*" data-upload-target="prodImgUrl" data-preview-img="prodImgPreview" data-preview-status="prodImgStatus" data-upload-btn="prodImgUploadBtn" data-upload-prefix="sanpham" />
+                </div>
                 <div class="img-preview-box">
                   <img id="prodImgPreview" src="" alt="Preview" style="display: none;" />
                   <span id="prodImgStatus" style="font-size: 0.82rem; color: var(--text-secondary);">Nhập URL ảnh trực tuyến để kiểm tra và xem trước.</span>
@@ -523,7 +555,11 @@
               </div>
               <div class="form-group">
                 <label class="form-label">URL Ảnh minh họa riêng</label>
-                <input type="url" id="tierImgUrl" class="form-control" placeholder="https://..." />
+                <div class="upload-input-row">
+                  <input type="url" id="tierImgUrl" class="form-control" placeholder="Dán link https://... hoặc bấm Tải ảnh từ máy" />
+                  <label class="btn btn-navy upload-btn" for="tierImgFile" id="tierImgUploadBtn">📤 Tải ảnh từ máy</label>
+                  <input type="file" id="tierImgFile" class="hidden-file-input" accept="image/*" data-upload-target="tierImgUrl" data-preview-img="tierImgPreview" data-preview-status="tierImgStatus" data-upload-btn="tierImgUploadBtn" data-upload-prefix="phankhuc" />
+                </div>
                 <div class="img-preview-box">
                   <img id="tierImgPreview" src="" alt="Preview" style="display: none;" />
                   <span id="tierImgStatus" style="font-size: 0.82rem; color: var(--text-secondary);">Chưa nhập URL ảnh.</span>
@@ -669,12 +705,20 @@
               <div class="form-group"><label class="form-label">Thông điệp Hero (Tagline)</label><input type="text" id="set_brand_tagline" class="form-control" /></div>
               <div class="form-group">
                 <label class="form-label">URL Logo chính thức</label>
-                <input type="url" id="set_logo_url" class="form-control" />
+                <div class="upload-input-row">
+                  <input type="url" id="set_logo_url" class="form-control" placeholder="Dán link hoặc tải ảnh Logo từ máy" />
+                  <label class="btn btn-navy upload-btn" for="logoImgFile" id="logoImgUploadBtn">📤 Tải từ máy</label>
+                  <input type="file" id="logoImgFile" class="hidden-file-input" accept="image/*" data-upload-target="set_logo_url" data-preview-img="logoPreview" data-preview-status="logoStatus" data-upload-btn="logoImgUploadBtn" data-upload-prefix="logo" />
+                </div>
                 <div class="img-preview-box"><img id="logoPreview" src="" alt="Logo" style="display:none;" /><span id="logoStatus" style="font-size:0.8rem;">Xem trước Logo</span></div>
               </div>
               <div class="form-group">
                 <label class="form-label">URL Ảnh Banner khu vực Hero</label>
-                <input type="url" id="set_hero_banner_url" class="form-control" />
+                <div class="upload-input-row">
+                  <input type="url" id="set_hero_banner_url" class="form-control" placeholder="Dán link hoặc tải ảnh Banner từ máy" />
+                  <label class="btn btn-navy upload-btn" for="bannerImgFile" id="bannerImgUploadBtn">📤 Tải từ máy</label>
+                  <input type="file" id="bannerImgFile" class="hidden-file-input" accept="image/*" data-upload-target="set_hero_banner_url" data-preview-img="bannerPreview" data-preview-status="bannerStatus" data-upload-btn="bannerImgUploadBtn" data-upload-prefix="banner" />
+                </div>
                 <div class="img-preview-box"><img id="bannerPreview" src="" alt="Banner" style="display:none;" /><span id="bannerStatus" style="font-size:0.8rem;">Xem trước Banner</span></div>
               </div>
               <div class="form-group"><label class="form-label">Gmail nhận thông báo đơn hàng</label><input type="email" id="set_store_email" class="form-control" /></div>
@@ -683,7 +727,11 @@
               <div class="form-group"><label class="form-label">Đường dẫn Zalo</label><input type="url" id="set_zalo_url" class="form-control" /></div>
               <div class="form-group">
                 <label class="form-label">URL Hình ảnh Mã QR Zalo</label>
-                <input type="url" id="set_zalo_qr_url" class="form-control" />
+                <div class="upload-input-row">
+                  <input type="url" id="set_zalo_qr_url" class="form-control" placeholder="Dán link hoặc tải ảnh mã QR Zalo từ máy" />
+                  <label class="btn btn-navy upload-btn" for="qrImgFile" id="qrImgUploadBtn">📤 Tải từ máy</label>
+                  <input type="file" id="qrImgFile" class="hidden-file-input" accept="image/*" data-upload-target="set_zalo_qr_url" data-preview-img="qrPreview" data-preview-status="qrStatus" data-upload-btn="qrImgUploadBtn" data-upload-prefix="qr-zalo" />
+                </div>
                 <div class="img-preview-box"><img id="qrPreview" src="" alt="QR" style="display:none;" /><span id="qrStatus" style="font-size:0.8rem;">Xem trước QR Zalo</span></div>
               </div>
               <div class="form-group"><label class="form-label">Địa chỉ cửa hàng</label><input type="text" id="set_store_address" class="form-control" /></div>
