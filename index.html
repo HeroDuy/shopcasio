@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASIO HERO DUY | Official Online Store</title>
+  <meta name="description" content="Casio Hero Duy - Chuyên cung cấp máy tính học tập, máy tính khoa học và các phụ kiện dành cho học sinh, sinh viên. Chính hãng – Giá rẻ – Uy tín." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Cloudflare Turnstile (chống bot miễn phí) -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+  <style>
+
+    :root {
+      --navy: #14243A;
+      --navy-light: #1E3452;
+      --gold: #D6B56D;
+      --gold-hover: #C4A159;
+      --ivory: #F8F7F3;
+      --white: #FFFFFF;
+      --text-primary: #202938;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --success: #18865B;
+      --warning: #D69A35;
+      --danger: #D9534F;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(20, 36, 58, 0.06);
+      --shadow-hover: 0 10px 28px rgba(20, 36, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--navy);
+      color: var(--white);
+      border-bottom: 1px solid rgba(214, 181, 109, 0.25);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo img {
+      height: 42px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
+      color: var(--white);
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-zalo-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-zalo-header:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .hamburger-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 64px 0 72px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: rgba(248, 247, 243, 0.88);
+      margin-bottom: 30px;
+      max-width: 580px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 26px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-visual-box {
+      background-color: var(--navy-light);
+      border: 1px solid rgba(214, 181, 109, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-box img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    .hero-placeholder {
+      text-align: center;
+      padding: 28px;
+      border: 1px dashed rgba(214, 181, 109, 0.45);
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .hero-placeholder-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero-placeholder-sub {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ================= SECTION GENERAL ================= */
+    .section-block {
+      padding: 68px 0;
+    }
+
+    .section-bg-white {
+      background-color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= STORE INTRO ================= */
+    .intro-wrapper {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-lead {
+      font-size: 1.04rem;
+      color: var(--text-primary);
+      max-width: 880px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .intro-highlights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .highlight-item {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .highlight-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .highlight-text {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= 6 CATEGORIES ================= */
+    #categoriesGrid.categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cat-card:hover,
+    .cat-card.active {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .cat-card.active {
+      background-color: var(--navy);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    /* Khung ảnh danh mục tỉ lệ vuông/dọc vừa vặn với poster đứng */
+    .cat-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--ivory);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .cat-card:hover .cat-thumb img {
+      transform: scale(1.03);
+    }
+
+    .cat-code-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--navy);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .cat-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .cat-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .cat-card.active .cat-desc {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .cat-card.active .cat-footer {
+      border-top-color: rgba(255, 255, 255, 0.2);
+      color: var(--gold);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 24px;
+      padding: 14px 20px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      scroll-margin-top: 86px;
+    }
+
+    .filter-status-text {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .btn-reset-filter {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-filter:hover {
+      border-color: var(--navy);
+    }
+
+    /* ================= PRODUCT SHOWCASE & TIERS ================= */
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .product-block {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .product-top {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 28px;
+      padding: 28px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    /* Khung ảnh đại diện dòng máy: chuyển sang khung dọc/vuông giữ trọn vẹn 100% ảnh */
+    .product-img-frame {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 370px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img-frame.zoomable,
+    .tier-thumb.zoomable {
+      cursor: zoom-in;
+    }
+
+    .product-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .product-img-frame.zoomable:hover img,
+    .tier-thumb.zoomable:hover img {
+      transform: scale(1.03);
+    }
+
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: rgba(20, 36, 58, 0.78);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+    }
+
+    .img-empty-box {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      padding: 16px;
+    }
+
+    .product-meta-cat {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--navy);
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .product-note {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      background-color: var(--ivory);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+    }
+
+    /* Tiers Section inside Product */
+    .tiers-container {
+      padding: 24px 28px 28px;
+      background-color: var(--ivory);
+    }
+
+    .tiers-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .tier-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .tier-card:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    .tier-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tier-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .status-CON_HANG {
+      background-color: rgba(24, 134, 91, 0.12);
+      color: var(--success);
+    }
+
+    .status-LIEN_HE {
+      background-color: rgba(214, 154, 53, 0.15);
+      color: var(--warning);
+    }
+
+    .status-HET_HANG {
+      background-color: rgba(217, 83, 79, 0.12);
+      color: var(--danger);
+    }
+
+    .tier-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    /* Khung ảnh từng phân khúc giá: chuyển sang khung dọc 3:4 giữ nguyên 100% ảnh */
+    .tier-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 300px;
+      background-color: var(--ivory);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      padding: 6px;
+      position: relative;
+    }
+
+    .tier-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .tier-specs {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tier-spec-row strong {
+      color: var(--text-primary);
+    }
+
+    .btn-tier-order {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      background-color: var(--navy);
+      color: var(--white);
+      transition: all 0.2s ease;
+    }
+
+    .btn-tier-order:hover {
+      background-color: var(--navy-light);
+    }
+
+    .btn-tier-zalo {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1.5px solid var(--warning);
+      background-color: rgba(214, 154, 53, 0.08);
+      color: #9A6B19;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .btn-tier-zalo:hover {
+      background-color: var(--warning);
+      color: var(--white);
+    }
+
+    .btn-tier-disabled {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background-color: #E5E7EB;
+      color: #9CA3AF;
+      border: none;
+      cursor: not-allowed;
+    }
+
+    /* ================= POLICIES & CONTACT ================= */
+    .policies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .policy-card {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .policy-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-content {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: pre-line;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 20px 0 26px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .contact-val {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .qr-box {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .qr-box img {
+      max-width: 200px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      cursor: zoom-in;
+    }
+
+    /* ================= MODAL ORDER & SUCCESS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 36, 58, 0.68);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--white);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .selected-summary {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background-color: var(--white);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .form-control[readonly] {
+      background-color: #F3F4F6;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 12px;
+      background-color: var(--ivory);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .checkbox-group input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* ================= IMAGE LIGHTBOX MODAL (XEM ẢNH PHÓNG TO) ================= */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(12, 22, 36, 0.9);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+      animation: fadeLightbox 0.18s ease-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeLightbox {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 94vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background-color: var(--gold);
+      color: var(--navy);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      transform: scale(1.08);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background-color: var(--white);
+      padding: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-align: center;
+      background-color: rgba(20, 36, 58, 0.9);
+      padding: 7px 18px;
+      border-radius: 99px;
+      border: 1px solid rgba(214, 181, 109, 0.45);
+      max-width: 90vw;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background-color: var(--navy);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 56px 0 28px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ================= TOAST ================= */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      background-color: var(--navy);
+      color: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 14px 20px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      display: none;
+      max-width: 360px;
+    }
+
+    /* ================= RESPONSIVE DESKTOP / TABLET / MOBILE ================= */
+    @media (max-width: 1100px) {
+      #categoriesGrid.categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .intro-highlights {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger-btn {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 2px solid var(--gold);
+        display: none;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .hero-grid,
+      .product-top,
+      .policies-grid,
+      .contact-grid,
+      .intro-highlights,
+      .form-row-2,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .intro-wrapper,
+      .contact-grid {
+        padding: 22px;
+      }
+
+      /* 6 Danh mục trên Mobile: chia 2 cột gọn gàng, dễ thao tác */
+      #categoriesGrid.categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .cat-card {
+        padding: 12px 14px;
+        min-height: 76px;
+        border-radius: 10px;
+      }
+
+      .cat-thumb,
+      .cat-desc {
+        display: none;
+      }
+
+      .cat-name {
+        font-size: 0.92rem;
+        margin-bottom: 6px;
+      }
+
+      .cat-footer {
+        padding-top: 6px;
+        font-size: 0.76rem;
+      }
+
+      .product-img-frame {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .tier-thumb {
+        max-height: 330px;
+      }
+
+      .tiers-container {
+        padding: 18px 16px 22px;
+      }
+
+      .product-top {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn-zalo-header span {
+        display: none;
+      }
+    }
+    /* ================= DỊCH VỤ THUÊ MÁY ================= */
+    .rental-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .rental-commit-badge {
+      background-color: var(--white);
+      border: 1px solid var(--gold);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .rental-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .rental-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+
+    .rental-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rental-pkg-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .rental-pkg-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .rental-pkg-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .rental-ship-note {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 18px;
+      min-height: 22px;
+    }
+
+    .rental-ship-note.no-ship {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .rental-bestseller {
+      background-color: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .rental-bs-badge {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .rental-bs-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .rental-notice-box {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .rental-notice-box ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .voucher-msg {
+      font-size: 0.82rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .voucher-msg.ok { color: var(--success); }
+    .voucher-msg.err { color: var(--danger); }
+
+    .price-breakdown {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .price-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .price-breakdown-row.final {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--success);
+    }
+
+    @media (max-width: 1024px) {
+      .rental-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .rental-grid { grid-template-columns: 1fr; }
+      .rental-bestseller { padding: 22px 18px; }
+    }
+  
+
+    .turnstile-wrap {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      min-height: 65px;
+    }
+    .privacy-link {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .privacy-link:hover {
+      color: var(--gold-hover);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="headerLogoLink">
+        <img id="headerLogoImg" src="" alt="Casio Hero Duy" style="display: none;" />
+        <div class="brand-text-wrap">
+          <span class="brand-title" id="headerBrandName">CASIO HERO DUY</span>
+          <span class="brand-subtitle">Official Online Store</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="mainNav">
+        <a href="#top" class="nav-link" data-close-nav="1">Trang chủ</a>
+        <a href="#san-pham" class="nav-link" data-close-nav="1">Sản phẩm</a>
+        <a href="#thue-may" class="nav-link" data-close-nav="1">Thuê máy tính</a>
+        <a href="#gioi-thieu" class="nav-link" data-close-nav="1">Giới thiệu</a>
+        <a href="#chinh-sach" class="nav-link" data-close-nav="1">Chính sách</a>
+        <a href="#lien-he" class="nav-link" data-close-nav="1">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-zalo-header" id="headerZaloBtn">
+          Zalo <span>Tư Vấn</span>
+        </a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero-section" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Official Online Store</span>
+        <h1 class="hero-title" id="heroBrandTitle">CASIO HERO DUY</h1>
+        <p class="hero-tagline" id="heroTagline">Chính hãng – Giá rẻ – Uy tín.</p>
+        <p class="hero-desc" id="heroDescription">
+          Chuyên cung cấp máy tính học tập, máy tính khoa học và các phụ kiện dành cho học sinh, sinh viên. Đặt cái tâm trong từng sản phẩm, luôn hướng đến trải nghiệm mua sắm thuận tiện và đáng tin cậy.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#san-pham" class="btn-primary">Khám phá sản phẩm</a>
+          <a href="#thue-may" class="btn-outline-light">Bảng giá thuê máy</a>
+          <a href="#lien-he" class="btn-outline-light">Liên hệ tư vấn</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-box" id="heroBannerContainer">
+        <div class="hero-placeholder" id="heroBannerPlaceholder">
+          <div class="hero-placeholder-title">CASIO HERO DUY</div>
+          <p class="hero-placeholder-sub">Khung hiển thị hình ảnh sản phẩm thực tế hoặc Banner thương hiệu (Cập nhật URL trực tiếp trong trang Quản trị)</p>
+        </div>
+        <img id="heroBannerImg" src="" alt="Banner Casio Hero Duy" style="display: none;" data-lightbox-caption="CASIO HERO DUY" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GIỚI THIỆU CỬA HÀNG ================= -->
+  <section class="section-block" id="gioi-thieu">
+    <div class="container">
+      <div class="intro-wrapper">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div class="section-eyebrow">Về Chúng Tôi</div>
+          <h2 class="section-title">Giới Thiệu Casio Hero Duy</h2>
+        </div>
+        <p class="intro-lead" id="aboutLeadText">
+          Casio Hero Duy chuyên cung cấp các dòng máy tính khoa học phục vụ học tập và thi cử cho học sinh, sinh viên. Mọi sản phẩm trước khi đến tay khách hàng đều được kiểm tra kỹ lưỡng về bo mạch, màn hình hiển thị và độ nhạy phím bấm.
+        </p>
+        <div class="intro-highlights">
+          <div class="highlight-item">
+            <div class="highlight-title"><span class="highlight-dot"></span>Lĩnh vực chuyên sâu</div>
+            <p class="highlight-text">Tập trung vào các dòng máy tính khoa học Casio FX-570, FX-580VN X, FX-880BTG, Flexio 799VN và Vinacal.</p>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title"><span class="highlight-dot"></span>Đa dạng phân khúc</div>
+            <p class="highlight-text">Chia rõ nhiều mức giá theo ngoại hình và tình trạng thực tế, giúp học sinh – sinh viên dễ chọn theo ngân sách.</p>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title"><span class="highlight-dot"></span>Hình ảnh thực tế</div>
+            <p class="highlight-text">Hỗ trợ gửi hình ảnh và video kiểm tra máy trực tiếp qua Zalo trước khi đóng gói giao hàng.</p>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-title"><span class="highlight-dot"></span>Đồng hành &amp; Bảo hành</div>
+            <p class="highlight-text">Cho phép kiểm tra máy khi nhận hàng và áp dụng chế độ bảo hành minh bạch theo từng phân khúc.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DANH MỤC & SẢN PHẨM ================= -->
+  <section class="section-block section-bg-white" id="san-pham">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Danh Mục Chính Hãng</div>
+        <h2 class="section-title">Khám Phá Theo Dòng Máy</h2>
+        <p class="section-desc">Chọn một trong 6 danh mục bên dưới để lọc nhanh dòng máy và xem chi tiết hình ảnh, mức giá của từng phân khúc.</p>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid"></div>
+
+      <div class="filter-bar" id="filterBarSection">
+        <div class="filter-status-text" id="filterStatusText">Đang hiển thị: Tất cả 6 danh mục sản phẩm</div>
+        <button type="button" class="btn-reset-filter" id="resetFilterBtn">Xem tất cả (6 danh mục)</button>
+      </div>
+
+      <div class="products-list" id="productsContainer">
+        <div style="text-align: center; padding: 48px; color: var(--text-secondary);">
+          Đang tải dữ liệu sản phẩm từ hệ thống Casio Hero Duy...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DỊCH VỤ CHO THUÊ MÁY TÍNH ================= -->
+  <section class="section-block" id="thue-may">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div class="section-eyebrow">Dịch Vụ Linh Hoạt</div>
+        <h2 class="section-title">Bảng Giá Dịch Vụ Cho Thuê Máy</h2>
+        <p class="section-desc">Phù hợp cho học sinh, sinh viên cần máy thi gấp hoặc sử dụng ngắn hạn. Đặt giữ máy nhanh, không cần thanh toán trước trên website.</p>
+      </div>
+
+      <div class="rental-badges">
+        <span class="rental-commit-badge">✓ Máy ngon chuẩn 100%</span>
+        <span class="rental-commit-badge">✓ Bảo hành 1 đổi 1 suốt thời gian thuê</span>
+        <span class="rental-commit-badge">✓ Không thanh toán online – Xác nhận trực tiếp qua Zalo</span>
+      </div>
+
+      <div style="font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.6px;">
+        Gói chữa cháy ngắn ngày
+      </div>
+      <div class="rental-grid">
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê chớp nhoáng</div>
+            <div class="rental-pkg-sub">Thời hạn: 1 ngày</div>
+            <div class="rental-pkg-price">69.000đ</div>
+            <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
+          </div>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_1D">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo ngày</div>
+            <div class="rental-pkg-sub">Từ 3 ngày trở lên</div>
+            <div class="rental-pkg-price">89.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ 3 ngày</span></div>
+            <div class="rental-ship-note no-ship">Chưa gồm phí ship</div>
+          </div>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_3D">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo tuần</div>
+            <div class="rental-pkg-sub">Thời hạn: 7 ngày</div>
+            <div class="rental-pkg-price">129.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tuần</span></div>
+            <div class="rental-ship-note">✓ Miễn phí ship chiều về</div>
+          </div>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_7D">Chọn thuê gói này</button>
+        </div>
+
+        <div class="rental-card">
+          <div>
+            <div class="rental-pkg-name">Thuê theo tháng</div>
+            <div class="rental-pkg-sub">Thời hạn: 1 tháng</div>
+            <div class="rental-pkg-price">179.000đ <span style="font-size: 0.85rem; font-weight: 600;">/ tháng</span></div>
+            <div class="rental-ship-note">✓ Miễn phí ship 2 chiều đi &amp; về</div>
+          </div>
+          <button type="button" class="btn-tier-order" data-open-rental="RENT_30D">Chọn thuê gói này</button>
+        </div>
+      </div>
+
+      <div class="rental-bestseller">
+        <div>
+          <span class="rental-bs-badge">Đặc biệt – Gói siêu tiết kiệm (Best Seller)</span>
+          <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--white);">Combo 12 Tháng</h3>
+          <div class="rental-bs-price">Chỉ 249.000đ</div>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.88);">
+            Miễn phí ship 2 chiều • Tính ra chỉ tốn <strong>700đ / ngày</strong>
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" style="padding: 15px 30px; font-size: 1rem;" data-open-rental="RENT_12M">
+            Đăng ký thuê Combo 12 tháng
+          </button>
+        </div>
+      </div>
+
+      <div class="rental-notice-box">
+        <strong style="color: var(--navy);">Lưu ý khi đặt thuê máy tại Casio Hero Duy:</strong>
+        <ul>
+          <li><strong>Không cần thanh toán trên web:</strong> Bạn chỉ cần gửi thông tin đăng ký và ngày cần giao, shop sẽ liên hệ qua Zalo để xác nhận đơn và giao máy.</li>
+          <li><strong>Chính sách giao nhận:</strong> Gói 1 ngày và 3 ngày chưa kèm phí ship; gói 1 tuần miễn phí ship chiều về; gói theo tháng và Combo 12 tháng miễn phí ship 2 chiều.</li>
+          <li><strong>Ưu đãi khách quen:</strong> Nếu bạn có mã Voucher từ shop, hãy nhập trực tiếp vào ô Voucher trong biểu mẫu đăng ký để hệ thống kiểm tra và áp dụng tự động.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHÍNH SÁCH CỬA HÀNG ================= -->
+  <section class="section-block" id="chinh-sach">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Minh Bạch &amp; Rõ Ràng</div>
+        <h2 class="section-title">Chính Sách &amp; Hướng Dẫn Mua Hàng</h2>
+        <p class="section-desc">Các quy định về bảo hành, kiểm tra hàng và quy trình đặt mua tại Casio Hero Duy.</p>
+      </div>
+
+      <div class="policies-grid">
+        <div class="policy-card">
+          <h3 class="policy-title">1. Hướng dẫn mua hàng</h3>
+          <div class="policy-content" id="policyBuyingGuide">Đang tải...</div>
+        </div>
+        <div class="policy-card">
+          <h3 class="policy-title">2. Chính sách bảo hành</h3>
+          <div class="policy-content" id="policyWarranty">Đang tải...</div>
+        </div>
+        <div class="policy-card">
+          <h3 class="policy-title">3. Chính sách kiểm tra &amp; đổi trả</h3>
+          <div class="policy-content" id="policyReturn">Đang tải...</div>
+        </div>
+        <div class="policy-card">
+          <h3 class="policy-title">4. Chính sách vận chuyển</h3>
+          <div class="policy-content" id="policyShipping">Đang tải...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIÊN HỆ & ZALO ================= -->
+  <section class="section-block section-bg-white" id="lien-he">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-eyebrow">Hỗ Trợ Trực Tiếp</div>
+          <h2 class="section-title" style="margin-bottom: 10px;">Kết Nối Với Casio Hero Duy</h2>
+          <p class="section-desc">Cần tư vấn chọn dòng máy phù hợp với cấp học hoặc xem hình ảnh thực tế từng phân khúc, bạn hãy liên hệ trực tiếp qua Zalo cửa hàng.</p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label">Địa chỉ cửa hàng</span>
+              <span class="contact-val" id="contactAddress">308 Trương Thị Hoa, P. Tân Thới Hiệp, Q.12, TP.HCM</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Điện thoại liên hệ</span>
+              <span class="contact-val" id="contactPhone">077 6767 179</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Zalo tư vấn &amp; xác nhận đơn</span>
+              <span class="contact-val" id="contactZalo">058 723 1800</span>
+            </div>
+          </div>
+
+          <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-primary" id="contactZaloBtn">
+            Nhắn tin Zalo ngay
+          </a>
+        </div>
+
+        <div class="qr-box">
+          <img id="contactZaloQrImg" src="" alt="Mã QR Zalo Casio Hero Duy" style="display: none;" data-lightbox-caption="Mã QR Zalo Casio Hero Duy" />
+          <div id="contactZaloQrPlaceholder" style="padding: 24px; color: var(--text-secondary); font-size: 0.88rem;">
+            <strong>Mã QR Zalo Cửa Hàng</strong>
+            <p style="margin-top: 6px;">(Hiển thị tự động sau khi cập nhật URL ảnh QR Zalo chính thức trong bảng Settings)</p>
+          </div>
+          <span style="font-size: 0.85rem; font-weight: 600; color: var(--navy);">Quét mã QR để kết nối Zalo chính thức</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading" id="footerBrandName">CASIO HERO DUY</div>
+          <p style="font-size: 0.9rem; margin-bottom: 14px;">
+            Chuyên cung cấp máy tính học tập, máy tính khoa học và phụ kiện dành cho học sinh, sinh viên.
+          </p>
+          <p style="font-size: 0.85rem; color: var(--gold);">Chính hãng – Giá rẻ – Uy tín.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Danh Mục Sản Phẩm</div>
+          <ul class="footer-links">
+            <li><a href="#san-pham" data-select-cat="CAT_01">CASIO FX-570</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_02">CASIO FX-580VN X</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_03">CASIO FX-880</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_04">FLEXIO 799VN</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_05">VINACAL</a></li>
+            <li><a href="#san-pham" data-select-cat="CAT_06">CÁC DÒNG MÁY KHÁC</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Chính Sách &amp; Hỗ Trợ</div>
+          <ul class="footer-links">
+            <li><a href="#chinh-sach">Hướng dẫn mua hàng</a></li>
+            <li><a href="#chinh-sach">Chính sách bảo hành</a></li>
+            <li><a href="#chinh-sach">Chính sách đổi trả</a></li>
+            <li><a href="#chinh-sach">Chính sách vận chuyển</a></li>
+            <li><a href="./chinh-sach-bao-mat.html" style="color: var(--gold); font-weight: 600;">Chính sách bảo mật dữ liệu</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Thông Tin Liên Hệ</div>
+          <ul class="footer-links">
+            <li id="footerAddress">Đ/c: 308 Trương Thị Hoa, P. Tân Thới Hiệp, Q.12, TP.HCM</li>
+            <li id="footerPhone">SĐT: 077 6767 179</li>
+            <li id="footerZalo">Zalo: 058 723 1800</li>
+            <li style="margin-top: 10px;">
+              <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" id="footerZaloLink" style="color: var(--gold); font-weight: 700;">
+                → Kết nối Zalo cửa hàng
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="copyrightYear">2026</span> CASIO HERO DUY. All rights reserved. · <a href="./chinh-sach-bao-mat.html" style="text-decoration: underline;">Chính sách bảo mật</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL BIỂU MẪU ĐẶT HÀNG ================= -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">GỬI YÊU CẦU ĐẶT HÀNG</div>
+        <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="orderForm">
+          <input type="hidden" id="orderProductId" />
+          <input type="hidden" id="orderTierId" />
+          <input type="hidden" id="orderUnitPriceRaw" />
+
+          <div class="selected-summary">
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">Sản phẩm &amp; Phân khúc đã chọn</div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy); margin-top: 2px;" id="summaryProductName">-</div>
+            <div style="font-size: 0.92rem; color: var(--text-primary);" id="summaryTierName">-</div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Tên sản phẩm</label>
+              <input type="text" class="form-control" id="orderProductName" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phân khúc đã chọn</label>
+              <input type="text" class="form-control" id="orderTierName" readonly />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Đơn giá</label>
+              <input type="text" class="form-control" id="orderPriceDisplay" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="orderQuantity">Số lượng *</label>
+              <input type="number" class="form-control" id="orderQuantity" value="1" min="1" max="50" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tổng tiền dự kiến (chưa gồm phí vận chuyển nếu có)</label>
+            <input type="text" class="form-control" id="orderTotalDisplay" readonly style="color: var(--success); font-weight: 800;" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerName">Họ và tên người nhận *</label>
+            <input type="text" class="form-control" id="customerName" placeholder="Nhập đầy đủ họ và tên" maxlength="80" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerPhone">Số điện thoại liên hệ / Zalo *</label>
+            <input type="tel" class="form-control" id="customerPhone" placeholder="Ví dụ: 0901234567" maxlength="15" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="customerCity">Tỉnh / Thành phố *</label>
+              <input type="text" class="form-control" id="customerCity" placeholder="VD: TP. Hồ Chí Minh" maxlength="60" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customerWard">Phường / Xã *</label>
+              <input type="text" class="form-control" id="customerWard" placeholder="VD: P. Tân Thới Hiệp" maxlength="60" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerStreet">Địa chỉ nhà chi tiết *</label>
+            <input type="text" class="form-control" id="customerStreet" placeholder="Số nhà, tên đường, tòa nhà / trường học..." maxlength="100" required />
+          </div>
+
+          <label class="checkbox-group">
+            <input type="checkbox" id="orderConfirmCheck" required />
+            <span>Tôi xác nhận các thông tin đặt hàng trên là chính xác và đồng ý gửi yêu cầu đến Casio Hero Duy.</span>
+          </label>
+
+          <label class="checkbox-group" style="margin-top: -8px;">
+            <input type="checkbox" id="orderPrivacyConsent" required />
+            <span>Tôi đã đọc và đồng ý với <a href="./chinh-sach-bao-mat.html" target="_blank" rel="noopener noreferrer" class="privacy-link">Chính sách bảo mật dữ liệu cá nhân</a> (NĐ 13/2023/NĐ-CP).</span>
+          </label>
+
+          <div class="turnstile-wrap" id="orderTurnstileBox"></div>
+
+          <button type="submit" class="btn-primary" id="submitOrderBtn" style="width: 100%; background-color: var(--navy); color: var(--gold);">
+            GỬI YÊU CẦU ĐẶT HÀNG
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL BIỂU MẪU ĐẶT THUÊ MÁY ================= -->
+  <div class="modal-backdrop" id="rentalModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">ĐĂNG KÝ THUÊ MÁY TÍNH</div>
+        <button type="button" class="modal-close" id="closeRentalModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="rentalForm">
+          <div class="form-group">
+            <label class="form-label" for="rentalPackageSelect">Gói thuê đã chọn *</label>
+            <select class="form-control" id="rentalPackageSelect" required>
+              <option value="RENT_1D">Thuê chớp nhoáng 1 ngày — 69.000đ (Chưa gồm phí ship)</option>
+              <option value="RENT_3D">Theo ngày (từ 3 ngày) — 89.000đ / 3 ngày (Chưa gồm phí ship)</option>
+              <option value="RENT_7D">Theo tuần (7 ngày) — 129.000đ (Miễn phí ship chiều về)</option>
+              <option value="RENT_30D">Theo tháng — 179.000đ (Miễn phí ship 2 chiều)</option>
+              <option value="RENT_12M">Combo 12 tháng — 249.000đ (Miễn phí ship 2 chiều)</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalModel">Dòng máy muốn thuê *</label>
+              <select class="form-control" id="rentalModel" required>
+                <option value="CASIO FX-580VN X">CASIO FX-580VN X</option>
+                <option value="CASIO FX-880BTG">CASIO FX-880BTG</option>
+                <option value="CASIO FX-570VN PLUS">CASIO FX-570VN PLUS</option>
+                <option value="FLEXIO FX-799VN">FLEXIO FX-799VN</option>
+                <option value="VINACAL 680EX PLUS III">VINACAL 680EX PLUS III</option>
+                <option value="Tư vấn thêm qua Zalo">Dòng khác / Tư vấn thêm</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalQuantity">Số lượng máy *</label>
+              <input type="number" class="form-control" id="rentalQuantity" value="1" min="1" max="30" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalDeliveryDate">Ngày cần giao máy *</label>
+            <input type="date" class="form-control" id="rentalDeliveryDate" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalName">Họ và tên người nhận *</label>
+              <input type="text" class="form-control" id="rentalName" placeholder="Nhập đầy đủ họ và tên" maxlength="80" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalPhone">SĐT liên hệ / Zalo *</label>
+              <input type="tel" class="form-control" id="rentalPhone" placeholder="Ví dụ: 0901234567" maxlength="15" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rentalCity">Tỉnh / Thành phố *</label>
+              <input type="text" class="form-control" id="rentalCity" placeholder="VD: TP. Hồ Chí Minh" maxlength="60" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rentalWard">Phường / Xã *</label>
+              <input type="text" class="form-control" id="rentalWard" placeholder="VD: P. Tân Thới Hiệp, Q.12" maxlength="60" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalStreet">Địa chỉ nhà chi tiết *</label>
+            <input type="text" class="form-control" id="rentalStreet" placeholder="Số nhà, tên đường, điểm hẹn nhận máy..." maxlength="100" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalVoucherInput">Mã Voucher ưu đãi (nếu có)</label>
+            <div class="voucher-row">
+              <input type="text" class="form-control" id="rentalVoucherInput" placeholder="Nhập mật mã ưu đãi dành cho khách quen..." maxlength="40" style="text-transform: uppercase;" />
+              <button type="button" class="btn-reset-filter" id="applyVoucherBtn" style="white-space: nowrap; background: var(--navy); color: var(--gold); border: none;">Áp dụng</button>
+            </div>
+            <div id="rentalVoucherMsg" class="voucher-msg"></div>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-breakdown-row">
+              <span>Giá gói thuê dự kiến:</span>
+              <span id="rentalSubtotalDisplay">69.000đ</span>
+            </div>
+            <div class="price-breakdown-row" id="rentalDiscountRow" style="display: none; color: var(--danger);">
+              <span id="rentalDiscountLabel">Giảm giá Voucher:</span>
+              <span id="rentalDiscountDisplay">-0đ</span>
+            </div>
+            <div class="price-breakdown-row">
+              <span>Lưu ý giao nhận:</span>
+              <span id="rentalShipNoteDisplay" style="font-weight: 600; color: var(--navy);">Chưa gồm phí ship</span>
+            </div>
+            <div class="price-breakdown-row final">
+              <span>Tổng tiền thuê dự kiến:</span>
+              <span id="rentalFinalTotalDisplay">69.000đ</span>
+            </div>
+          </div>
+
+          <label class="checkbox-group">
+            <input type="checkbox" id="rentalConfirmCheck" required />
+            <span>Tôi xác nhận thông tin trên là chính xác, đồng ý gửi yêu cầu thuê (chưa cần thanh toán ngay) để Casio Hero Duy liên hệ xác nhận qua Zalo.</span>
+          </label>
+
+          <label class="checkbox-group" style="margin-top: -8px;">
+            <input type="checkbox" id="rentalPrivacyConsent" required />
+            <span>Tôi đã đọc và đồng ý với <a href="./chinh-sach-bao-mat.html" target="_blank" rel="noopener noreferrer" class="privacy-link">Chính sách bảo mật dữ liệu cá nhân</a> (NĐ 13/2023/NĐ-CP).</span>
+          </label>
+
+          <div class="turnstile-wrap" id="rentalTurnstileBox"></div>
+
+          <button type="submit" class="btn-primary" id="submitRentalBtn" style="width: 100%; background-color: var(--navy); color: var(--gold);">
+            GỬI YÊU CẦU THUÊ MÁY
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TIẾP NHẬN THÀNH CÔNG ================= -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">ĐÃ TIẾP NHẬN YÊU CẦU ĐẶT HÀNG</div>
+        <button type="button" class="modal-close" id="closeSuccessModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background-color: rgba(24,134,91,0.12); color: var(--success); display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; margin-bottom: 14px;">✓</div>
+        <h3 style="font-family: 'Montserrat', sans-serif; color: var(--navy); margin-bottom: 10px;">Mã yêu cầu: <span id="successOrderId" style="color: var(--success);">CHD-...</span></h3>
+
+        <p style="font-size: 0.94rem; color: var(--text-primary); background-color: var(--ivory); padding: 16px; border-radius: 10px; border-left: 4px solid var(--gold); text-align: left; margin-bottom: 20px;">
+          Cảm ơn bạn đã lựa chọn Casio Hero Duy. Yêu cầu đặt hàng của bạn đã được tiếp nhận. Vui lòng kết nối Zalo với cửa hàng để được tư vấn, xác nhận tình trạng sản phẩm và nhận hình ảnh thực tế trước khi giao hàng.
+        </p>
+
+        <div id="successQrWrap" style="margin-bottom: 18px; display: none;">
+          <img id="successZaloQrImg" src="" alt="QR Zalo Casio Hero Duy" style="max-width: 180px; margin: 0 auto 8px; border: 1px solid var(--border); border-radius: 8px;" />
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">Quét mã QR Zalo để nhận hình ảnh máy thực tế</div>
+        </div>
+
+        <div style="text-align: left; background-color: #F3F4F6; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; text-transform: uppercase;">
+            Nội dung đơn hàng (Tự động sao chép khi nhấn nút Zalo bên dưới):
+          </div>
+          <pre id="zaloOrderPreviewText" style="font-family: inherit; font-size: 0.85rem; color: var(--text-primary); white-space: pre-wrap; margin: 0; line-height: 1.5;"></pre>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://zalo.me/0587231800" target="_blank" rel="noopener noreferrer" class="btn-primary" id="successZaloBtn">
+            Copy thông tin đơn &amp; Mở Zalo ngay
+          </a>
+          <button type="button" class="btn-reset-filter" id="recopyOrderBtn">Sao chép lại tin nhắn</button>
+          <button type="button" class="btn-reset-filter" id="closeSuccessFooterBtn">Đóng cửa sổ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL XEM ẢNH PHÓNG TO (LIGHTBOX) ================= -->
+  <div class="lightbox-backdrop" id="imageLightbox">
+    <div class="lightbox-inner" id="lightboxInner">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Đóng ảnh">×</button>
+      <img id="lightboxImgEl" class="lightbox-img" src="" alt="Xem ảnh chi tiết" />
+      <div id="lightboxCaptionEl" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
